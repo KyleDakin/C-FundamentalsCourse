@@ -9,3 +9,7 @@ Creating a variable is not a valid breakpoint but assigning it is
 Bool by default is false
 Braced initialisation can be with empty braces
 Run > Continue - runs to the next breakpoint
+
+2.5 Notes
+Can watch variable by right clicking and selecting "Add to watch"
+Variable will be in Watch section of debugger
