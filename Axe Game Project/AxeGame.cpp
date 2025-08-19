@@ -6,8 +6,8 @@ int main(){
     int height = 250; // Example variable
 
     /*float root_beer = 1.99f;
-    double cheese_burger = 5.99;
-    bool shouldHaveLunch = true;*/
+    double cheese_burger{5.99};Braced initialisation
+    bool shouldHaveLunch{};*/
 
     InitWindow(width, height, "Axe Game"); //width, height, title
     SetTargetFPS(60);

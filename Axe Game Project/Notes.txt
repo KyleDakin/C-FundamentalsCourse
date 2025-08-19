@@ -1,0 +1,11 @@
+2.3 Notes
+Floats only hold 6 to 7 digits
+Doubles can hold up to 16 so use more memory but are more precise
+
+2.4 Notes
+Breakpoints trigger before the line is executed
+Run > Step Into - executes to next valid breakpoint
+Creating a variable is not a valid breakpoint but assigning it is
+Bool by default is false
+Braced initialisation can be with empty braces
+Run > Continue - runs to the next breakpoint
