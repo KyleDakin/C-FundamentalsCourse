@@ -1,9 +1,14 @@
 #include "raylib.h"
 
-int width = 350; // Example variable
-int height = 250; // Example variable
-
 int main(){
+    
+    int width = 350; // Example variable
+    int height = 250; // Example variable
+
+    /*float root_beer = 1.99f;
+    double cheese_burger = 5.99;
+    bool shouldHaveLunch = true;*/
+
     InitWindow(width, height, "Axe Game"); //width, height, title
     SetTargetFPS(60);
 
