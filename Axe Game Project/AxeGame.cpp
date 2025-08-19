@@ -1,7 +1,10 @@
 #include "raylib.h"
 
+int width = 350; // Example variable
+int height = 250; // Example variable
+
 int main(){
-    InitWindow(800, 600, "Axe Game"); //width, height, title
+    InitWindow(width, height, "Axe Game"); //width, height, title
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
