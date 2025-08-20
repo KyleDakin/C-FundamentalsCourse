@@ -2,8 +2,8 @@
 
 int main(){
     
-    int width = 350; // Example variable
-    int height = 250; // Example variable
+    int width = 750; // Example variable
+    int height = 500; // Example variable
 
     /*
     float root_beer = 1.99f; // C-style initialisation
@@ -22,12 +22,11 @@ int main(){
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-        DrawText("Welcome to Axe Game!", 190, 200, 20, LIGHTGRAY);
-        EndDrawing();
+        BeginDrawing(); // Start drawing
+        ClearBackground(PURPLE);
+        DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
+        EndDrawing(); // End drawing
     }
-
 
     CloseWindow();
     return 0;

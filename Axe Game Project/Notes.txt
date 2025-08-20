@@ -13,3 +13,6 @@ Run > Continue - runs to the next breakpoint
 2.5 Notes
 Can watch variable by right clicking and selecting "Add to watch"
 Variable will be in Watch section of debugger
+
+2.7 Notes
+ClearBackground washes the background with specified colour so there isnt flickering between the frame buffer
