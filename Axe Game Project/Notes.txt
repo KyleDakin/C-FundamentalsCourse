@@ -23,3 +23,6 @@ WindowShouldClose returns a bool
 True if closes window or press escape
 Otherwise false
 WindowShouldClose == false // !WindowShouldClose // WindowShouldClose != true
+
+2.10 Notes
+To move up use minus as 0 is top of the screen so have to lower Y value to move up

@@ -2,8 +2,14 @@
 
 int main(){
     
+    //Window Dimensions
     int width = 750; // Example variable
     int height = 500; // Example variable
+
+    //Circle Coordinates
+    int CircleX = 375;
+    int CircleY = 250;
+    int CircleRadius = 100;
 
     /*
     float root_beer = 1.99f; // C-style initialisation
@@ -25,7 +31,26 @@ int main(){
         BeginDrawing(); // Start drawing
         ClearBackground(PURPLE);
         //DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
-        DrawCircle(375, 250, 100, BLACK); // CentreX, CentreY, Radius, Colour
+
+        //Game logic starts
+        DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
+        if(IsKeyDown(KEY_A)) {
+            CircleX -= 5; // Move left
+        }
+
+        if(IsKeyDown(KEY_D)) {
+            CircleX += 5; // Move right
+        }
+
+        if(IsKeyDown(KEY_W)) {
+            CircleY -= 5; // Move up
+        }
+
+        if(IsKeyDown(KEY_S)) {
+            CircleY += 5; // Move down
+        }
+        //Game logic ends
+
         EndDrawing(); // End drawing
     }
 
