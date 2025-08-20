@@ -16,3 +16,10 @@ Variable will be in Watch section of debugger
 
 2.7 Notes
 ClearBackground washes the background with specified colour so there isnt flickering between the frame buffer
+Raylib uses double buffer
+
+2.8 Notes
+WindowShouldClose returns a bool
+True if closes window or press escape
+Otherwise false
+WindowShouldClose == false // !WindowShouldClose // WindowShouldClose != true
