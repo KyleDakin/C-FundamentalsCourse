@@ -24,7 +24,8 @@ int main(){
     while (!WindowShouldClose()) {
         BeginDrawing(); // Start drawing
         ClearBackground(PURPLE);
-        DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
+        //DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
+        DrawCircle(375, 250, 100, BLACK); // CentreX, CentreY, Radius, Colour
         EndDrawing(); // End drawing
     }
 
