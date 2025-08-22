@@ -11,6 +11,11 @@ int main(){
     int CircleY = 250;
     int CircleRadius = 100;
 
+    //Axe Coordinates - Axe is the blue square
+    int axeX = 375;
+    int axeY = 250;
+    int axeSize = 100;
+
     /*
     float root_beer = 1.99f; // C-style initialisation
     double cheese_burger{5.99}; // Braced initialisation
@@ -34,7 +39,10 @@ int main(){
 
         //Game logic starts
         DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
-        
+        DrawRectangle(axeX, axeY, axeSize, axeSize, BLUE); // PosX, PosY, Width, Height, Colour
+
+        axeY += 5;
+
         if(IsKeyDown(KEY_A) && CircleX > CircleRadius) {
             CircleX -= 5; // Move left
         }
