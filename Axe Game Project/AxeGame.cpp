@@ -28,30 +28,31 @@ int main(){
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
-        BeginDrawing(); // Start drawing
+        BeginDrawing(); 
         ClearBackground(PURPLE);
         //DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
 
         //Game logic starts
         DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
-        if(IsKeyDown(KEY_A)) {
+        
+        if(IsKeyDown(KEY_A) && CircleX > CircleRadius) {
             CircleX -= 5; // Move left
         }
 
-        if(IsKeyDown(KEY_D)) {
+        if(IsKeyDown(KEY_D) && CircleX < width - CircleRadius) {
             CircleX += 5; // Move right
         }
 
-        if(IsKeyDown(KEY_W)) {
+        if(IsKeyDown(KEY_W) && CircleY > CircleRadius) {
             CircleY -= 5; // Move up
         }
 
-        if(IsKeyDown(KEY_S)) {
+        if(IsKeyDown(KEY_S) && CircleY < height - CircleRadius) {
             CircleY += 5; // Move down
         }
         //Game logic ends
 
-        EndDrawing(); // End drawing
+        EndDrawing(); 
     }
 
     CloseWindow();
