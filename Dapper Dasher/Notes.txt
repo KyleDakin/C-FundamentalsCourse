@@ -1,0 +1,2 @@
+3.2 Notes
+Const cannot be changed in code and will cause a compilation error if attempted
