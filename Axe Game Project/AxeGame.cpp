@@ -7,18 +7,18 @@ int main(){
     int height = 500; // Example variable
 
     //Circle Coordinates
-    int CircleX = 375;
-    int CircleY = 250;
-    int CircleRadius = 100;
+    int CircleX = 100;
+    int CircleY = 100;
+    int CircleRadius = 25;
 
     //Axe Coordinates - Axe is the blue square
     int axeX = 375;
     int axeY = 250;
-    int axeSize = 100;
+    int axeSize = 50;
     int direction = 5;
 
     //Collision detection
-    bool isColliding = true;
+    bool isColliding = false;
 
     /*
     float root_beer = 1.99f; // C-style initialisation
@@ -43,6 +43,12 @@ int main(){
         //Game logic starts
         DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
         DrawRectangle(axeX, axeY, axeSize, axeSize, BLUE); // PosX, PosY, Width, Height, Colour
+
+        // Collision detection - variables for readability
+        Vector2 circlePosition = {(float)CircleX, (float)CircleY};
+        Rectangle axe = {(float)axeX, (float)axeY, (float)axeSize, (float)axeSize};
+
+        isColliding = CheckCollisionCircleRec(circlePosition, CircleRadius, axe); // Vector2 centre, float radius, Rectangle rec
 
         if(isColliding) {
             DrawText("Game Over!", 100, 10, 100, BLACK); // PosX, PosY, FontSize, Text Colour
