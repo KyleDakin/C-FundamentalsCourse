@@ -17,6 +17,9 @@ int main(){
     int axeSize = 100;
     int direction = 5;
 
+    //Collision detection
+    bool isColliding = true;
+
     /*
     float root_beer = 1.99f; // C-style initialisation
     double cheese_burger{5.99}; // Braced initialisation
@@ -36,34 +39,36 @@ int main(){
     while (!WindowShouldClose()) {
         BeginDrawing(); 
         ClearBackground(PURPLE);
-        //DrawText("Welcome to Axe Game!", 250, 250, 20, BLACK); // PosX, PosY, FontSize, Text Colour
 
         //Game logic starts
         DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
         DrawRectangle(axeX, axeY, axeSize, axeSize, BLUE); // PosX, PosY, Width, Height, Colour
 
-        axeY += direction;
-        if(axeY <= 0 || axeY + axeSize >= height) {
-            direction = -direction; // Reverse direction
-        }
+        if(isColliding) {
+            DrawText("Game Over!", 100, 10, 100, BLACK); // PosX, PosY, FontSize, Text Colour
+        }else {         
+            axeY += direction;
+            if(axeY <= 0 || axeY + axeSize >= height) {
+                direction = -direction; // Reverse direction
+            }
 
-        if(IsKeyDown(KEY_A) && CircleX > CircleRadius) {
-            CircleX -= 5; // Move left
-        }
+            if(IsKeyDown(KEY_A) && CircleX > CircleRadius) {
+                CircleX -= 5; // Move left
+            }
 
-        if(IsKeyDown(KEY_D) && CircleX < width - CircleRadius) {
-            CircleX += 5; // Move right
-        }
+            if(IsKeyDown(KEY_D) && CircleX < width - CircleRadius) {
+                CircleX += 5; // Move right
+            }
 
-        if(IsKeyDown(KEY_W) && CircleY > CircleRadius) {
-            CircleY -= 5; // Move up
-        }
+            if(IsKeyDown(KEY_W) && CircleY > CircleRadius) {
+                CircleY -= 5; // Move up
+            }
 
-        if(IsKeyDown(KEY_S) && CircleY < height - CircleRadius) {
-            CircleY += 5; // Move down
+            if(IsKeyDown(KEY_S) && CircleY < height - CircleRadius) {
+                CircleY += 5; // Move down
+            }        
         }
         //Game logic ends
-
         EndDrawing(); 
     }
 
