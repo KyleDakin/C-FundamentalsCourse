@@ -15,6 +15,7 @@ int main(){
     int axeX = 375;
     int axeY = 250;
     int axeSize = 100;
+    int direction = 5;
 
     /*
     float root_beer = 1.99f; // C-style initialisation
@@ -41,7 +42,10 @@ int main(){
         DrawCircle(CircleX, CircleY, CircleRadius, BLACK); // CentreX, CentreY, Radius, Colour
         DrawRectangle(axeX, axeY, axeSize, axeSize, BLUE); // PosX, PosY, Width, Height, Colour
 
-        axeY += 5;
+        axeY += direction;
+        if(axeY <= 0 || axeY + axeSize >= height) {
+            direction = -direction; // Reverse direction
+        }
 
         if(IsKeyDown(KEY_A) && CircleX > CircleRadius) {
             CircleX -= 5; // Move left
