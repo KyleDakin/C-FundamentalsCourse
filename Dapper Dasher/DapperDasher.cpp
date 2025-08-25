@@ -11,7 +11,10 @@ int main()
     const int rectHeight = 75;
     int posX = windowWidth / 2 - rectWidth / 2;
     int posY = windowHeight - rectHeight;
-    int velocity = -20;
+    int velocity = 0;
+
+    // Acceleration due to gravity (pixels per frame per frame)
+    const int gravity = 1;
 
     // Initialization
     InitWindow(windowWidth, windowHeight, "Dapper Dasher");
@@ -21,8 +24,14 @@ int main()
     while (!WindowShouldClose())
     {
         // Update
-        if(IsKeyPressed(KEY_SPACE)) posY += velocity;  //Jump 
+        if(posY <= windowHeight - rectHeight)  // If the rectangle is not on the ground
+            velocity += gravity;        
+        else
+            velocity = 0;
 
+        if(IsKeyPressed(KEY_SPACE)) velocity -= 20;  //Jump
+        
+        posY += velocity;
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
