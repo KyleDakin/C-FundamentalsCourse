@@ -6,6 +6,13 @@ int main()
     const int windowWidth = 800;
     const int windowHeight = 600;
 
+    // rectangle position and size
+    const int rectWidth = 50;
+    const int rectHeight = 75;
+    int posX = windowWidth / 2 - rectWidth / 2;
+    int posY = windowHeight - rectHeight;
+    int velocity = -20;
+
     // Initialization
     InitWindow(windowWidth, windowHeight, "Dapper Dasher");
     SetTargetFPS(60);
@@ -14,11 +21,12 @@ int main()
     while (!WindowShouldClose())
     {
         // Update
+        if(IsKeyPressed(KEY_SPACE)) posY += velocity;  //Jump 
 
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawText("Welcome to Dapper Dasher!", 190, 200, 20, LIGHTGRAY);
+        DrawRectangle(posX, posY, rectWidth, rectHeight, BLUE);
         EndDrawing();
     }
 
