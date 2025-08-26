@@ -18,6 +18,11 @@ int main()
     const int jumpStrength = 20;
     bool isGrounded = false;
 
+    // Scarfy
+    Texture2D scarfy = LoadTexture("textures/scarfy.png");
+    Rectangle scarfyRect = { 0, 0, 100, 100 };
+    Vector2 scarfyPos = { (float)posX, (float)posY };
+
     // Initialization
     InitWindow(windowWidth, windowHeight, "Dapper Dasher");
     SetTargetFPS(60);
@@ -37,10 +42,12 @@ int main()
         if(IsKeyPressed(KEY_SPACE) && isGrounded) velocity -= jumpStrength;  //Jump
 
         posY += velocity;
+
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawRectangle(posX, posY, rectWidth, rectHeight, BLUE);
+        //DrawRectangle(posX, posY, rectWidth, rectHeight, BLUE);
+        DrawTextureRec(scarfy, scarfyRect, scarfyPos, WHITE);
         EndDrawing();
     }
 
