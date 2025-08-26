@@ -6,29 +6,30 @@ int main()
     const int windowWidth = 800;
     const int windowHeight = 600;
 
-
-    // Acceleration due to gravity (pixels per frame per frame)
-    const int gravity = 1;
-    const int jumpStrength = 20;
-    bool isGrounded = false;
-
     //Initialization
     InitWindow(windowWidth, windowHeight, "Dapper Dasher");
     SetTargetFPS(60);
 
+    // Acceleration due to gravity (pixels per second per second)
+    const int gravity = 1000;
+    const int jumpStrength = 500;
+    bool isGrounded = false;
+    int velocity = 0;
+
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
     Rectangle scarfyRect = { 0, 0, scarfy.width/6, scarfy.height };
-    Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground
-
-    int velocity = 0;
+    Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground    
 
     // Main game loop
     while (!WindowShouldClose())
-    {
+    { 
+        // Get the delta time between frames
+        const float deltaTime = GetFrameTime();
+
         // Update
         if(scarfyPos.y <= windowHeight - scarfyRect.height) { // If the rectangle is not on the ground
-            velocity += gravity;
+            velocity += gravity * deltaTime;
             isGrounded = false;
         }
         else {
@@ -37,7 +38,7 @@ int main()
         }
         if(IsKeyPressed(KEY_SPACE) && isGrounded) velocity -= jumpStrength;  //Jump
 
-        scarfyPos.y += velocity;
+        scarfyPos.y += velocity * deltaTime; // Update position based on velocity and deltaTime
 
         // Draw
         BeginDrawing();
