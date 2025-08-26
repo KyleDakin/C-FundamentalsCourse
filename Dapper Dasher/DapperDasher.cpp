@@ -19,12 +19,18 @@ int main()
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
     Rectangle scarfyRect = { 0, 0, scarfy.width/6, scarfy.height };
-    Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground    
+    Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground  
 
-    //Animation variables
+    //Scarfy animation variables
     const float updateTime = 1.0f / 12.0f;
     float runningTime = 0.0f;
     int framesCounter = 0;
+
+    //Hazards
+    Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
+    Rectangle nebulaRect = { 0, 0, nebula.width/8, nebula.height/8 };
+    Vector2 nebulaPos = { windowWidth/2, windowHeight/2 - nebulaRect.height }; //Temporary positions to render to screen for testing
+    int nebulaVelocity = 200;
 
     // Main game loop
     while (!WindowShouldClose())
@@ -57,10 +63,12 @@ int main()
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawTextureRec(scarfy, scarfyRect, scarfyPos, WHITE);
+        DrawTextureRec(nebula, nebulaRect, nebulaPos, WHITE);
         EndDrawing();
     }
 
     // De-Initialization
     UnloadTexture(scarfy);
+    UnloadTexture(nebula);
     CloseWindow();
 }
