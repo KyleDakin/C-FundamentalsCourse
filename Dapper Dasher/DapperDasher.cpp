@@ -15,6 +15,8 @@ int main()
 
     // Acceleration due to gravity (pixels per frame per frame)
     const int gravity = 1;
+    const int jumpStrength = 20;
+    bool isGrounded = false;
 
     // Initialization
     InitWindow(windowWidth, windowHeight, "Dapper Dasher");
@@ -24,13 +26,16 @@ int main()
     while (!WindowShouldClose())
     {
         // Update
-        if(posY <= windowHeight - rectHeight)  // If the rectangle is not on the ground
-            velocity += gravity;        
-        else
+        if(posY <= windowHeight - rectHeight) { // If the rectangle is not on the ground
+            velocity += gravity;
+            isGrounded = false;
+        }
+        else {
+            isGrounded = true;
             velocity = 0;
+        }
+        if(IsKeyPressed(KEY_SPACE) && isGrounded) velocity -= jumpStrength;  //Jump
 
-        if(IsKeyPressed(KEY_SPACE)) velocity -= 20;  //Jump
-        
         posY += velocity;
         // Draw
         BeginDrawing();
