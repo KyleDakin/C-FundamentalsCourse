@@ -21,11 +21,24 @@ int main()
     Rectangle scarfyRect = { 0, 0, scarfy.width/6, scarfy.height };
     Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground    
 
+    //Animation variables
+    const float updateTime = 1.0f / 12.0f;
+    float runningTime = 0.0f;
+    int framesCounter = 0;
+
     // Main game loop
     while (!WindowShouldClose())
     { 
         // Get the delta time between frames
         const float deltaTime = GetFrameTime();
+        runningTime += deltaTime;
+        if(runningTime >= updateTime)
+        {
+            scarfyRect.x = framesCounter * scarfyRect.width;
+            framesCounter++;
+            if(framesCounter >= 6) framesCounter = 0;
+            runningTime = 0.0f;
+        }
 
         // Update
         if(scarfyPos.y <= windowHeight - scarfyRect.height) { // If the rectangle is not on the ground
