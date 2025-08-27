@@ -18,7 +18,7 @@ int main()
 
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
-    Rectangle scarfyRect = { 0, 0, scarfy.width/6, scarfy.height };
+    Rectangle scarfyRect = { 0, 0, scarfy.width/6, scarfy.height }; // x, y, width, height
     Vector2 scarfyPos = { windowWidth/2 - scarfyRect.width/2, windowHeight - scarfyRect.height };  // Start on the ground  
 
     //Scarfy animation variables
@@ -29,8 +29,8 @@ int main()
     //Hazards
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
     Rectangle nebulaRect = { 0, 0, nebula.width/8, nebula.height/8 };
-    Vector2 nebulaPos = { windowWidth/2, windowHeight/2 - nebulaRect.height }; //Temporary positions to render to screen for testing
-    int nebulaVelocity = 200;
+    Vector2 nebulaPos = { windowWidth, windowHeight - nebulaRect.height }; //Temporary positions to render to screen for testing
+    int nebulaVelocity = 500; //Pixels per second
 
     // Main game loop
     while (!WindowShouldClose())
@@ -38,7 +38,7 @@ int main()
         // Get the delta time between frames
         const float deltaTime = GetFrameTime();
         runningTime += deltaTime;
-        if(runningTime >= updateTime)
+        if(runningTime >= updateTime && isGrounded)  // Update animation frame only if on the ground
         {
             scarfyRect.x = framesCounter * scarfyRect.width;
             framesCounter++;
@@ -57,7 +57,8 @@ int main()
         }
         if(IsKeyPressed(KEY_SPACE) && isGrounded) velocity -= jumpStrength;  //Jump
 
-        scarfyPos.y += velocity * deltaTime; // Update position based on velocity and deltaTime
+        scarfyPos.y += velocity * deltaTime; // Update scarfy position based on velocity and deltaTime
+        nebulaPos.x -= nebulaVelocity * deltaTime; // Update nebula position based on velocity and deltaTime
 
         // Draw
         BeginDrawing();
