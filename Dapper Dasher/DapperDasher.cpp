@@ -26,17 +26,23 @@ int main()
     float runningTime = 0.0f;
     int framesCounter = 0;
 
-    //Hazards
+    // Nebula
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
     Rectangle nebulaRect = { 0, 0, nebula.width/8, nebula.height/8 };
     Vector2 nebulaPos = { windowWidth, windowHeight - nebulaRect.height }; //Temporary positions to render to screen for testing
     int nebulaVelocity = 500; //Pixels per second
+
+    //Nebula animation variables
+    float nebulaRunningTime = 0.0f;
+    int nebulaFramesCounter = 0;
 
     // Main game loop
     while (!WindowShouldClose())
     { 
         // Get the delta time between frames
         const float deltaTime = GetFrameTime();
+
+        // Update scarfy animation
         runningTime += deltaTime;
         if(runningTime >= updateTime && isGrounded)  // Update animation frame only if on the ground
         {
@@ -44,6 +50,16 @@ int main()
             framesCounter++;
             if(framesCounter >= 6) framesCounter = 0;
             runningTime = 0.0f;
+        }
+
+        // Update nebula animation
+        nebulaRunningTime += deltaTime;
+        if(nebulaRunningTime >= updateTime)
+        {
+            nebulaRect.x = nebulaFramesCounter * nebulaRect.width;
+            nebulaFramesCounter++;
+            if(nebulaFramesCounter >= 8) nebulaFramesCounter = 0;
+            nebulaRunningTime = 0.0f;
         }
 
         // Update
