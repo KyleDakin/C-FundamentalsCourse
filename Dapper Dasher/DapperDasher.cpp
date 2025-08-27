@@ -30,11 +30,15 @@ int main()
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
     Rectangle nebulaRect = { 0, 0, nebula.width/8, nebula.height/8 };
     Vector2 nebulaPos = { windowWidth, windowHeight - nebulaRect.height }; //Temporary positions to render to screen for testing
+    Rectangle nebula2Rect = { 0, 0, nebula.width/8, nebula.height/8 };
+    Vector2 nebula2Pos = { windowWidth + nebula2Rect.width, windowHeight - nebula2Rect.height };
     int nebulaVelocity = 500; //Pixels per second
 
     //Nebula animation variables
     float nebulaRunningTime = 0.0f;
+    float nebula2RunningTime = 0.0f;
     int nebulaFramesCounter = 0;
+    int nebula2FramesCounter = 0;
 
     // Main game loop
     while (!WindowShouldClose())
@@ -62,6 +66,16 @@ int main()
             nebulaRunningTime = 0.0f;
         }
 
+        // Update nebula2 animation
+        nebula2RunningTime += deltaTime;
+        if(nebula2RunningTime >= updateTime)
+        {
+            nebula2Rect.x = nebula2FramesCounter * nebula2Rect.width;
+            nebula2FramesCounter++;
+            if(nebula2FramesCounter >= 8) nebula2FramesCounter = 0;
+            nebula2RunningTime = 0.0f;
+        }
+
         // Update
         if(scarfyPos.y <= windowHeight - scarfyRect.height) { // If the rectangle is not on the ground
             velocity += gravity * deltaTime;
@@ -75,17 +89,20 @@ int main()
 
         scarfyPos.y += velocity * deltaTime; // Update scarfy position based on velocity and deltaTime
         nebulaPos.x -= nebulaVelocity * deltaTime; // Update nebula position based on velocity and deltaTime
+        nebula2Pos.x -= nebulaVelocity * deltaTime; // Update nebula2 position based on velocity and deltaTime
 
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawTextureRec(scarfy, scarfyRect, scarfyPos, WHITE);
         DrawTextureRec(nebula, nebulaRect, nebulaPos, WHITE);
+        DrawTextureRec(nebula, nebula2Rect, nebula2Pos, PURPLE);
         EndDrawing();
     }
 
     // De-Initialization
     UnloadTexture(scarfy);
+    UnloadTexture(nebula);
     UnloadTexture(nebula);
     CloseWindow();
 }
