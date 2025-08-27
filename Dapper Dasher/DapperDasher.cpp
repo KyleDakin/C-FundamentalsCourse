@@ -3,9 +3,9 @@
 struct AnimData {
     Rectangle rec;
     Vector2 pos;
-    float updateTime;
-    float runningTime;
     int frameCounter;
+    float runningTime;
+    float updateTime;
 };
 
 int main()
@@ -25,13 +25,19 @@ int main()
 
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
-    AnimData scarfyData = { { 0, 0, scarfy.width/6, scarfy.height }, { windowWidth/2 - scarfy.width/12, windowHeight - scarfy.height }, 1.0f / 12.0f, 0.0f, 0 };
+    AnimData scarfyData = { 
+        {0, 0, scarfy.width/6, scarfy.height}, // Rectangle rec
+        {windowWidth/2 - scarfy.width/12, windowHeight - scarfy.height}, // Vector2 pos
+        0, // int frameCounter
+        0.0f, // float runningTime
+        1.0f / 12.0f // float updateTime
+    }; 
     int scarfyVelocity = 0;
 
     // Nebulas
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
-    AnimData nebulaData = { { 0, 0, nebula.width/8, nebula.height/8 }, { windowWidth, windowHeight - nebula.height/8 }, 1.0f / 12.0f, 0.0f, 0 };
-    AnimData nebula2Data= { { 0, 0, nebula.width/8, nebula.height/8 }, { windowWidth + nebula.width/8, windowHeight - nebula.height/8 }, 1.0f / 16.0f, 0.0f, 0 };
+    AnimData nebulaData = {{0, 0, nebula.width/8, nebula.height/8}, {windowWidth, windowHeight - nebula.height/8}, 0, 0.0f, 1.0f / 12.0f};
+    AnimData nebula2Data= {{0, 0, nebula.width/8, nebula.height/8}, {windowWidth + nebula.width/8, windowHeight - nebula.height/8}, 0, 0.0f, 1.0f / 16.0f};
     int nebulaVelocity = 500; //Pixels per second
 
 
