@@ -52,6 +52,7 @@ int main()
 {
     // Window dimensions
     int windowDimensions[2] = {800, 600}; // Width x, height y
+    bool isColliding = false;
 
     //Initialization
     InitWindow(windowDimensions[0], windowDimensions[1], "Dapper Dasher");
@@ -128,14 +129,33 @@ int main()
         // Draw foreground
         foregroundX = DrawBackground(foreground, foregroundX, scale, foregroundScrollSpeed, deltaTime);
 
+        // Check for collision
+        for(AnimData nebula : nebulae)
+        {
+            float padding = 50.0f;
+            Rectangle nebulaRec = { nebula.pos.x + padding,
+                                    nebula.pos.y + padding, 
+                                    nebula.rec.width - padding * 2, 
+                                    nebula.rec.height - padding * 2
+                                };
+
+            Rectangle scarfyRec = { scarfyData.pos.x,
+                                    scarfyData.pos.y,
+                                    scarfyData.rec.width,
+                                    scarfyData.rec.height
+                                };
+
+            if(CheckCollisionRecs(nebulaRec, scarfyRec)) isColliding = true;
+           
+        }
+
         // Iterate through nebulae, update their animations and position then draw them
         for(int i = 0; i < numberOfNebulae; i++)
         {
             nebulae[i] = UpdateAnimations(nebulae[i], deltaTime);
             nebulae[i].pos.x -= nebulaVelocity * deltaTime;            
-            DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
+            if(!isColliding) DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
         }
-
         // Update finish line
         finishLine -= nebulaVelocity * deltaTime;
 
@@ -150,9 +170,13 @@ int main()
         }       
         scarfyData.pos.y += scarfyVelocity * deltaTime; // Update scarfy position based on velocity and deltaTime        
 
-        // Draw scarfy
-        DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
-        
+        if(isColliding) {
+            // Handle collision
+        }else{
+            // Draw scarfy
+            DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
+        }        
+
         // End drawing
         EndDrawing();
     }
