@@ -38,16 +38,16 @@ int main()
     // Nebulas
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
     int nebulaVelocity = 500; //Pixels per second
-
-    AnimData nebulae[3]{};
-    for (int i = 0; i < 3; i++)
+    const int numberOfNebulae = 6;
+    AnimData nebulae[numberOfNebulae]{};
+    for (int i = 0; i < numberOfNebulae; i++)
     {
         nebulae[i] = {{0.0, 0.0, nebula.width/8, nebula.height/8}, // Rectangle rec
                      {windowDimensions[0] + i * 300, windowDimensions[1] - nebula.height/8}, // Vector2 pos - offset each nebula by 300 * i
                      0, // int frameCounter
                      0.0f, // float runningTime
                      1.0f / 16.0f, // float updateTime
-                     CLITERAL(Color){ GetRandomValue(0, 255), GetRandomValue(0, 255), GetRandomValue(0, 255), 255 }
+                     CLITERAL(Color){GetRandomValue(0, 255), GetRandomValue(0, 255), GetRandomValue(0, 255), 255}
                     }; 
     }
 
@@ -55,7 +55,21 @@ int main()
     while (!WindowShouldClose())
     { 
         // Get the delta time between frames
-        const float deltaTime = GetFrameTime();
+        const float deltaTime = GetFrameTime();        
+
+        // Iterate through nebulae, update their animations and position
+        for(int i = 0; i < numberOfNebulae; i++)
+        {
+            nebulae[i].runningTime += deltaTime;
+            if(nebulae[i].runningTime >= nebulae[i].updateTime)
+            {
+                nebulae[i].rec.x = nebulae[i].frameCounter * nebulae[i].rec.width;
+                nebulae[i].frameCounter++;
+                if(nebulae[i].runningTime >= 8) nebulae[i].runningTime = 0;
+                nebulae[i].runningTime = 0.0f;
+            }
+            nebulae[i].pos.x -= nebulaVelocity * deltaTime;
+        }
 
         // Update scarfy animation
         scarfyData.runningTime += deltaTime;
@@ -67,22 +81,7 @@ int main()
             scarfyData.runningTime = 0.0f;
         }
 
-        // Iterate through nebulae and update their animations
-        for(int i = 0; i < 3; i++)
-        {
-            nebulae[i].runningTime += deltaTime;
-            if(nebulae[i].runningTime >= nebulae[i].updateTime)
-            {
-                nebulae[i].rec.x = nebulae[i].frameCounter * nebulae[i].rec.width;
-                nebulae[i].frameCounter++;
-                if(nebulae[i].runningTime >= 8) nebulae[i].runningTime = 0;
-                nebulae[i].runningTime = 0.0f;
-            }
-
-            nebulae[i].pos.x -= nebulaVelocity * deltaTime;
-        }
-
-        // Update
+        // Update scarfy position
         if(scarfyData.pos.y <= windowDimensions[1] - scarfyData.rec.height) { // If the rectangle is not on the ground
             isGrounded = false;
             scarfyVelocity += gravity * deltaTime;
@@ -100,15 +99,14 @@ int main()
         ClearBackground(RAYWHITE);
         DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.tint);
 
-        for(int i = 0; i < 3; i++)
+        for(int i = 0; i < numberOfNebulae; i++)
             DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].tint);
         EndDrawing();
     }
 
     // De-Initialization
     UnloadTexture(scarfy);
-    UnloadTexture(nebula);
-    UnloadTexture(nebula);
-    UnloadTexture(nebula);
+    for(int i = 0; i < numberOfNebulae; i++)
+        UnloadTexture(nebula);
     CloseWindow();
 }
