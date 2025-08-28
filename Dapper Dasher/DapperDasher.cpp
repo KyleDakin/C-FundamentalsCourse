@@ -47,6 +47,10 @@ int main()
     const int gravity = 1000;
     const int jumpStrength = 500;
 
+    // Background
+    Texture2D background = LoadTexture("textures/far-buildings.png");
+    float backgroundX = 0.0f;
+
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
     AnimData scarfyData = { 
@@ -81,7 +85,16 @@ int main()
     while (!WindowShouldClose())
     { 
         // Get the delta time between frames
-        const float deltaTime = GetFrameTime();        
+        const float deltaTime = GetFrameTime();
+
+        // Begin drawing
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+
+        // Draw background
+        backgroundX -= 50 * deltaTime;
+        Vector2 backgroundPos = {backgroundX, 0.0f};
+        DrawTextureEx(background, backgroundPos, 0.0f, 3.5f, WHITE);
 
         // Iterate through nebulae, update their animations and position
         for(int i = 0; i < numberOfNebulae; i++)
@@ -98,21 +111,21 @@ int main()
         }
         else {
             scarfyVelocity += gravity * deltaTime;
-        }        
-
+        }       
         scarfyData.pos.y += scarfyVelocity * deltaTime; // Update scarfy position based on velocity and deltaTime        
 
-        // Draw
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
         DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
-        for(int i = 0; i < numberOfNebulae; i++)
+        for(int i = 0; i < numberOfNebulae; i++){
             DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
+        }
+
+        // End drawing
         EndDrawing();
     }
 
     // De-Initialization
     UnloadTexture(scarfy);
+    UnloadTexture(background);
     for(int i = 0; i < numberOfNebulae; i++)
         UnloadTexture(nebula);
     CloseWindow();
