@@ -95,6 +95,10 @@ int main()
         backgroundX -= 50 * deltaTime;
         Vector2 backgroundPos = {backgroundX, 0.0f};
         DrawTextureEx(background, backgroundPos, 0.0f, 3.5f, WHITE);
+        Vector2 backgroundPos2 = {backgroundX + background.width * 3.5f, 0.0f};
+        DrawTextureEx(background, backgroundPos2, 0.0f, 3.5f, WHITE);
+
+        if(backgroundX <= -background.width * 3.5f) backgroundX = 0.0f;
 
         // Iterate through nebulae, update their animations and position
         for(int i = 0; i < numberOfNebulae; i++)
@@ -124,8 +128,9 @@ int main()
     }
 
     // De-Initialization
-    UnloadTexture(scarfy);
     UnloadTexture(background);
+    UnloadTexture(background);
+    UnloadTexture(scarfy);
     for(int i = 0; i < numberOfNebulae; i++)
         UnloadTexture(nebula);
     CloseWindow();
