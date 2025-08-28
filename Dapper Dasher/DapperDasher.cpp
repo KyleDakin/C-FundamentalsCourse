@@ -94,12 +94,12 @@ int main()
     // Nebulas
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
     int nebulaVelocity = 500; //Pixels per second
-    const int numberOfNebulae = 6;
+    const int numberOfNebulae = 2;
     AnimData nebulae[numberOfNebulae]{};
     for (int i = 0; i < numberOfNebulae; i++)
     {
         nebulae[i] = {{0.0, 0.0, nebula.width/8, nebula.height/8}, // Rectangle rec
-                     {windowDimensions[0] + i * 300, windowDimensions[1] - nebula.height/8}, // Vector2 pos - offset each nebula by 300 * i
+                     {windowDimensions[0] + i * 500, windowDimensions[1] - nebula.height/8}, // Vector2 pos - offset each nebula by 500 * i
                      0, // int frameCounter
                      0.0f, // float runningTime
                      1.0f / 16.0f, // float updateTime
@@ -172,7 +172,12 @@ int main()
 
         if(isColliding) {
             // Handle collision
-        }else{
+            DrawText("Game Over!", windowDimensions[0] / 2 - MeasureText("Game Over!", 75) / 2, windowDimensions[1] / 2 - 75 / 2, 75, RED);
+        }
+        else if(scarfyData.pos.x >= finishLine) {
+            DrawText("You Win!", windowDimensions[0] / 2 - MeasureText("You Win!", 75) / 2, windowDimensions[1] / 2 - 75 / 2, 75, GREEN);
+        }
+        else{
             // Draw scarfy
             DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
         }        
