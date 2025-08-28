@@ -34,6 +34,20 @@ AnimData UpdateAnimations(AnimData animData, float deltaTime)
     return animData;
 }
 
+float DrawBackground(Texture2D background, float backgroundX, float scale, float scrollSpeed, float deltaTime)
+{
+    backgroundX -= scrollSpeed * deltaTime;
+
+    Vector2 backgroundPos = {backgroundX, 0.0f};
+    Vector2 backgroundPos2 = {backgroundX + background.width * scale, 0.0f};
+
+    DrawTextureEx(background, backgroundPos, 0.0f, scale, WHITE);
+    DrawTextureEx(background, backgroundPos2, 0.0f, scale, WHITE);
+
+    if(backgroundX <= -background.width * scale) backgroundX = 0.0f;
+    return backgroundX;
+}
+
 int main()
 {
     // Window dimensions
@@ -50,6 +64,18 @@ int main()
     // Background
     Texture2D background = LoadTexture("textures/far-buildings.png");
     float backgroundX = 0.0f;
+    float backgroundScrollSpeed = 50.0f;
+    float scale = 3.5f;
+
+    // Midground
+    Texture2D midground = LoadTexture("textures/back-buildings.png");
+    float midgroundX = 0.0f;
+    float midgroundScrollSpeed = 100.0f;
+
+    // Foreground
+    Texture2D foreground = LoadTexture("textures/foreground.png");
+    float foregroundX = 0.0f;
+    float foregroundScrollSpeed = 150.0f;
 
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
@@ -92,19 +118,24 @@ int main()
         ClearBackground(RAYWHITE);
 
         // Draw background
-        backgroundX -= 50 * deltaTime;
-        Vector2 backgroundPos = {backgroundX, 0.0f};
-        DrawTextureEx(background, backgroundPos, 0.0f, 3.5f, WHITE);
-        Vector2 backgroundPos2 = {backgroundX + background.width * 3.5f, 0.0f};
-        DrawTextureEx(background, backgroundPos2, 0.0f, 3.5f, WHITE);
+        backgroundX = DrawBackground(background, backgroundX, scale, backgroundScrollSpeed, deltaTime);
 
-        if(backgroundX <= -background.width * 3.5f) backgroundX = 0.0f;
+        // Draw midground
+        midgroundX = DrawBackground(midground, midgroundX, scale, midgroundScrollSpeed, deltaTime);
+
+        // Draw foreground
+        foregroundX = DrawBackground(foreground, foregroundX, scale, foregroundScrollSpeed, deltaTime);
 
         // Iterate through nebulae, update their animations and position
         for(int i = 0; i < numberOfNebulae; i++)
         {
             nebulae[i] = UpdateAnimations(nebulae[i], deltaTime);
             nebulae[i].pos.x -= nebulaVelocity * deltaTime;
+        }
+
+        // Draw nebulae
+        for(int i = 0; i < numberOfNebulae; i++){
+            DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
         }
 
         // Update scarfy position and animation
@@ -118,20 +149,19 @@ int main()
         }       
         scarfyData.pos.y += scarfyVelocity * deltaTime; // Update scarfy position based on velocity and deltaTime        
 
+        // Draw scarfy
         DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
-        for(int i = 0; i < numberOfNebulae; i++){
-            DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
-        }
-
+        
         // End drawing
         EndDrawing();
     }
 
     // De-Initialization
     UnloadTexture(background);
-    UnloadTexture(background);
+    UnloadTexture(midground);
+    UnloadTexture(foreground);
+    UnloadTexture(nebula);
     UnloadTexture(scarfy);
-    for(int i = 0; i < numberOfNebulae; i++)
-        UnloadTexture(nebula);
+
     CloseWindow();
 }
