@@ -11,8 +11,6 @@ struct AnimData {
 int main()
 {
     // Window dimensions
-    // const int windowWidth = 800;
-    // const int windowHeight = 600;
     int windowDimensions[2] = {800, 600};
 
     //Initialization
@@ -41,6 +39,8 @@ int main()
     AnimData nebula2Data= {{0, 0, nebula.width/8, nebula.height/8}, {windowDimensions[0] + nebula.width/8, windowDimensions[1] - nebula.height/8}, 0, 0.0f, 1.0f / 16.0f};
     int nebulaVelocity = 500; //Pixels per second
 
+    AnimData nebulae[2] = {nebulaData, nebula2Data};
+
 
     // Main game loop
     while (!WindowShouldClose())
@@ -58,24 +58,24 @@ int main()
             scarfyData.runningTime = 0.0f;
         }
 
-        // Update nebula animation
-        nebulaData.runningTime += deltaTime;
-        if(nebulaData.runningTime >= nebulaData.updateTime)
+        // Update nebula/nebula[0] animation
+        nebulae[0].runningTime += deltaTime;
+        if(nebulae[0].runningTime >= nebulae[0].updateTime)
         {
-            nebulaData.rec.x = nebulaData.frameCounter * nebulaData.rec.width;
-            nebulaData.frameCounter++;
-            if(nebulaData.runningTime >= 8) nebulaData.runningTime = 0;
-            nebulaData.runningTime = 0.0f;
+            nebulae[0].rec.x = nebulae[0].frameCounter * nebulae[0].rec.width;
+            nebulae[0].frameCounter++;
+            if(nebulae[0].runningTime >= 8) nebulae[0].runningTime = 0;
+            nebulae[0].runningTime = 0.0f;
         }
 
-        // Update nebula2 animation
-        nebula2Data.runningTime += deltaTime;
-        if(nebula2Data.runningTime >= nebula2Data.updateTime)
+        // Update nebula2/nebula[1] animation
+        nebulae[1].runningTime += deltaTime;
+        if(nebulae[1].runningTime >= nebulae[1].updateTime)
         {
-            nebula2Data.rec.x = nebula2Data.runningTime * nebula2Data.rec.width;
-            nebula2Data.frameCounter++;
-            if(nebula2Data.frameCounter >= 8) nebula2Data.frameCounter = 0;
-            nebula2Data.runningTime = 0.0f;
+            nebulae[1].rec.x = nebulae[1].frameCounter * nebulae[1].rec.width;
+            nebulae[1].frameCounter++;
+            if(nebulae[1].frameCounter >= 8) nebulae[1].frameCounter = 0;
+            nebulae[1].runningTime = 0.0f;
         }
 
         // Update
@@ -90,15 +90,15 @@ int main()
         if(IsKeyPressed(KEY_SPACE) && isGrounded) scarfyVelocity -= jumpStrength;  //Jump
 
         scarfyData.pos.y += scarfyVelocity * deltaTime; // Update scarfy position based on velocity and deltaTime
-        nebulaData.pos.x -= nebulaVelocity * deltaTime; // Update nebula position based on velocity and deltaTime
-        nebula2Data.pos.x -= nebulaVelocity * deltaTime; // Update nebula2 position based on velocity and deltaTime
+        nebulae[0].pos.x -= nebulaVelocity * deltaTime; // Update nebula/nebula[0] position based on velocity and deltaTime
+        nebulae[1].pos.x -= nebulaVelocity * deltaTime; // Update nebula2/nebula[1] position based on velocity and deltaTime
 
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, WHITE);
-        DrawTextureRec(nebula, nebulaData.rec, nebulaData.pos, WHITE);
-        DrawTextureRec(nebula, nebula2Data.rec, nebula2Data.pos, PURPLE);
+        DrawTextureRec(nebula, nebulae[0].rec, nebulae[0].pos, WHITE);
+        DrawTextureRec(nebula, nebulae[1].rec, nebulae[1].pos, PURPLE);
         EndDrawing();
     }
 
