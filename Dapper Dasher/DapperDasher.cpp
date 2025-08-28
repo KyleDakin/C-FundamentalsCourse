@@ -7,12 +7,35 @@ struct AnimData {
     float runningTime;
     float updateTime;
     Color tint;
+    int maxFrameCount;
 };
+
+Color GenerateRandomColor()
+{
+    return CLITERAL(Color){GetRandomValue(0, 255), GetRandomValue(0, 255), GetRandomValue(0, 255), 255};
+}
+
+bool isOnGround(const AnimData& animData, int screenHeight)
+{
+    return animData.pos.y >= (screenHeight - animData.rec.height);
+}
+
+void UpdateAnimations(AnimData& animData, float deltaTime)
+{
+    animData.runningTime += deltaTime;
+    if(animData.runningTime >= animData.updateTime)
+    {
+        animData.rec.x = animData.frameCounter * animData.rec.width;
+        animData.frameCounter++;
+        if(animData.frameCounter >= animData.maxFrameCount) animData.frameCounter = 0;
+        animData.runningTime = 0.0f;
+    }
+}
 
 int main()
 {
     // Window dimensions
-    int windowDimensions[2] = {800, 600};
+    int windowDimensions[2] = {800, 600}; // Width x, height y
 
     //Initialization
     InitWindow(windowDimensions[0], windowDimensions[1], "Dapper Dasher");
@@ -21,7 +44,6 @@ int main()
     // Acceleration due to gravity (pixels per second per second)
     const int gravity = 1000;
     const int jumpStrength = 500;
-    bool isGrounded = false;
 
     // Scarfy
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
@@ -31,7 +53,8 @@ int main()
         0, // int frameCounter
         0.0f, // float runningTime
         1.0f / 12.0f, // float updateTime
-        WHITE
+        WHITE,
+        6
     }; 
     int scarfyVelocity = 0;
 
@@ -47,7 +70,8 @@ int main()
                      0, // int frameCounter
                      0.0f, // float runningTime
                      1.0f / 16.0f, // float updateTime
-                     CLITERAL(Color){GetRandomValue(0, 255), GetRandomValue(0, 255), GetRandomValue(0, 255), 255}
+                     GenerateRandomColor(),
+                     8
                     }; 
     }
 
@@ -60,37 +84,19 @@ int main()
         // Iterate through nebulae, update their animations and position
         for(int i = 0; i < numberOfNebulae; i++)
         {
-            nebulae[i].runningTime += deltaTime;
-            if(nebulae[i].runningTime >= nebulae[i].updateTime)
-            {
-                nebulae[i].rec.x = nebulae[i].frameCounter * nebulae[i].rec.width;
-                nebulae[i].frameCounter++;
-                if(nebulae[i].runningTime >= 8) nebulae[i].runningTime = 0;
-                nebulae[i].runningTime = 0.0f;
-            }
+            UpdateAnimations(nebulae[i], deltaTime);
             nebulae[i].pos.x -= nebulaVelocity * deltaTime;
         }
 
-        // Update scarfy animation
-        scarfyData.runningTime += deltaTime;
-        if(scarfyData.runningTime >= scarfyData.updateTime && isGrounded)  // Update animation frame only if on the ground
-        {
-            scarfyData.rec.x = scarfyData.frameCounter * scarfyData.rec.width;
-            scarfyData.frameCounter++;
-            if(scarfyData.runningTime >= 6) scarfyData.runningTime = 0;
-            scarfyData.runningTime = 0.0f;
-        }
-
-        // Update scarfy position
-        if(scarfyData.pos.y <= windowDimensions[1] - scarfyData.rec.height) { // If the rectangle is not on the ground
-            isGrounded = false;
-            scarfyVelocity += gravity * deltaTime;
+        // Update scarfy position and animation
+        if(isOnGround(scarfyData, windowDimensions[1])) { // If scarfy is on the ground            
+            scarfyVelocity = 0; // Reset vertical velocity
+            UpdateAnimations(scarfyData, deltaTime);
+            if(IsKeyPressed(KEY_SPACE)) scarfyVelocity -= jumpStrength;  //Jump
         }
         else {
-            isGrounded = true;
-            scarfyVelocity = 0;
-        }
-        if(IsKeyPressed(KEY_SPACE) && isGrounded) scarfyVelocity -= jumpStrength;  //Jump
+            scarfyVelocity += gravity * deltaTime;
+        }        
 
         scarfyData.pos.y += scarfyVelocity * deltaTime; // Update scarfy position based on velocity and deltaTime        
 
