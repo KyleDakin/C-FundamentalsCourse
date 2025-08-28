@@ -6,7 +6,7 @@ struct AnimData {
     int frameCounter;
     float runningTime;
     float updateTime;
-    Color tint;
+    Color color;
     int maxFrameCount;
 };
 
@@ -15,12 +15,12 @@ Color GenerateRandomColor()
     return CLITERAL(Color){GetRandomValue(0, 255), GetRandomValue(0, 255), GetRandomValue(0, 255), 255};
 }
 
-bool isOnGround(const AnimData& animData, int screenHeight)
+bool isOnGround(AnimData animData, int screenHeight)
 {
     return animData.pos.y >= (screenHeight - animData.rec.height);
 }
 
-void UpdateAnimations(AnimData& animData, float deltaTime)
+AnimData UpdateAnimations(AnimData animData, float deltaTime)
 {
     animData.runningTime += deltaTime;
     if(animData.runningTime >= animData.updateTime)
@@ -30,6 +30,8 @@ void UpdateAnimations(AnimData& animData, float deltaTime)
         if(animData.frameCounter >= animData.maxFrameCount) animData.frameCounter = 0;
         animData.runningTime = 0.0f;
     }
+
+    return animData;
 }
 
 int main()
@@ -53,8 +55,8 @@ int main()
         0, // int frameCounter
         0.0f, // float runningTime
         1.0f / 12.0f, // float updateTime
-        WHITE,
-        6
+        WHITE, // Color color
+        6 // int maxFrameCount
     }; 
     int scarfyVelocity = 0;
 
@@ -70,8 +72,8 @@ int main()
                      0, // int frameCounter
                      0.0f, // float runningTime
                      1.0f / 16.0f, // float updateTime
-                     GenerateRandomColor(),
-                     8
+                     GenerateRandomColor(), // Color color
+                     8 // int maxFrameCount
                     }; 
     }
 
@@ -84,15 +86,15 @@ int main()
         // Iterate through nebulae, update their animations and position
         for(int i = 0; i < numberOfNebulae; i++)
         {
-            UpdateAnimations(nebulae[i], deltaTime);
+            nebulae[i] = UpdateAnimations(nebulae[i], deltaTime);
             nebulae[i].pos.x -= nebulaVelocity * deltaTime;
         }
 
         // Update scarfy position and animation
         if(isOnGround(scarfyData, windowDimensions[1])) { // If scarfy is on the ground            
             scarfyVelocity = 0; // Reset vertical velocity
-            UpdateAnimations(scarfyData, deltaTime);
-            if(IsKeyPressed(KEY_SPACE)) scarfyVelocity -= jumpStrength;  //Jump
+            scarfyData = UpdateAnimations(scarfyData, deltaTime);
+            if(IsKeyPressed(KEY_SPACE)) scarfyVelocity -= jumpStrength; // Jump
         }
         else {
             scarfyVelocity += gravity * deltaTime;
@@ -103,10 +105,9 @@ int main()
         // Draw
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.tint);
-
+        DrawTextureRec(scarfy, scarfyData.rec, scarfyData.pos, scarfyData.color);
         for(int i = 0; i < numberOfNebulae; i++)
-            DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].tint);
+            DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
         EndDrawing();
     }
 
