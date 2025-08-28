@@ -107,6 +107,8 @@ int main()
                     }; 
     }
 
+    float finishLine = nebulae[numberOfNebulae - 1].pos.x;
+
     // Main game loop
     while (!WindowShouldClose())
     { 
@@ -126,17 +128,16 @@ int main()
         // Draw foreground
         foregroundX = DrawBackground(foreground, foregroundX, scale, foregroundScrollSpeed, deltaTime);
 
-        // Iterate through nebulae, update their animations and position
+        // Iterate through nebulae, update their animations and position then draw them
         for(int i = 0; i < numberOfNebulae; i++)
         {
             nebulae[i] = UpdateAnimations(nebulae[i], deltaTime);
-            nebulae[i].pos.x -= nebulaVelocity * deltaTime;
-        }
-
-        // Draw nebulae
-        for(int i = 0; i < numberOfNebulae; i++){
+            nebulae[i].pos.x -= nebulaVelocity * deltaTime;            
             DrawTextureRec(nebula, nebulae[i].rec, nebulae[i].pos, nebulae[i].color);
         }
+
+        // Update finish line
+        finishLine -= nebulaVelocity * deltaTime;
 
         // Update scarfy position and animation
         if(isOnGround(scarfyData, windowDimensions[1])) { // If scarfy is on the ground            
