@@ -11,11 +11,12 @@ struct AnimData {
 int main()
 {
     // Window dimensions
-    const int windowWidth = 800;
-    const int windowHeight = 600;
+    // const int windowWidth = 800;
+    // const int windowHeight = 600;
+    int windowDimensions[2] = {800, 600};
 
     //Initialization
-    InitWindow(windowWidth, windowHeight, "Dapper Dasher");
+    InitWindow(windowDimensions[0], windowDimensions[1], "Dapper Dasher");
     SetTargetFPS(60);
 
     // Acceleration due to gravity (pixels per second per second)
@@ -27,7 +28,7 @@ int main()
     Texture2D scarfy = LoadTexture("textures/scarfy.png");
     AnimData scarfyData = { 
         {0, 0, scarfy.width/6, scarfy.height}, // Rectangle rec
-        {windowWidth/2 - scarfy.width/12, windowHeight - scarfy.height}, // Vector2 pos
+        {windowDimensions[0]/2 - scarfy.width/12, windowDimensions[1] - scarfy.height}, // Vector2 pos
         0, // int frameCounter
         0.0f, // float runningTime
         1.0f / 12.0f // float updateTime
@@ -36,8 +37,8 @@ int main()
 
     // Nebulas
     Texture2D nebula = LoadTexture("textures/12_nebula_spritesheet.png");
-    AnimData nebulaData = {{0, 0, nebula.width/8, nebula.height/8}, {windowWidth, windowHeight - nebula.height/8}, 0, 0.0f, 1.0f / 12.0f};
-    AnimData nebula2Data= {{0, 0, nebula.width/8, nebula.height/8}, {windowWidth + nebula.width/8, windowHeight - nebula.height/8}, 0, 0.0f, 1.0f / 16.0f};
+    AnimData nebulaData = {{0, 0, nebula.width/8, nebula.height/8}, {windowDimensions[0], windowDimensions[1] - nebula.height/8}, 0, 0.0f, 1.0f / 12.0f};
+    AnimData nebula2Data= {{0, 0, nebula.width/8, nebula.height/8}, {windowDimensions[0] + nebula.width/8, windowDimensions[1] - nebula.height/8}, 0, 0.0f, 1.0f / 16.0f};
     int nebulaVelocity = 500; //Pixels per second
 
 
@@ -78,7 +79,7 @@ int main()
         }
 
         // Update
-        if(scarfyData.pos.y <= windowHeight - scarfyData.rec.height) { // If the rectangle is not on the ground
+        if(scarfyData.pos.y <= windowDimensions[1] - scarfyData.rec.height) { // If the rectangle is not on the ground
             isGrounded = false;
             scarfyVelocity += gravity * deltaTime;
         }
