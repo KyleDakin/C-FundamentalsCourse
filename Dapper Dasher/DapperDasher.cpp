@@ -58,25 +58,38 @@ int main()
             scarfyData.runningTime = 0.0f;
         }
 
+        // Iterate through nebulae and update their animations
+        for(int i = 0; i < 2; i++)
+        {
+            nebulae[i].runningTime += deltaTime;
+            if(nebulae[i].runningTime >= nebulae[i].updateTime)
+            {
+                nebulae[i].rec.x = nebulae[i].frameCounter * nebulae[i].rec.width;
+                nebulae[i].frameCounter++;
+                if(nebulae[i].runningTime >= 8) nebulae[i].runningTime = 0;
+                nebulae[i].runningTime = 0.0f;
+            }
+        }
+
         // Update nebula/nebula[0] animation
-        nebulae[0].runningTime += deltaTime;
+        /*nebulae[0].runningTime += deltaTime;
         if(nebulae[0].runningTime >= nebulae[0].updateTime)
         {
             nebulae[0].rec.x = nebulae[0].frameCounter * nebulae[0].rec.width;
             nebulae[0].frameCounter++;
             if(nebulae[0].runningTime >= 8) nebulae[0].runningTime = 0;
             nebulae[0].runningTime = 0.0f;
-        }
+        }*/
 
         // Update nebula2/nebula[1] animation
-        nebulae[1].runningTime += deltaTime;
+        /*nebulae[1].runningTime += deltaTime;
         if(nebulae[1].runningTime >= nebulae[1].updateTime)
         {
             nebulae[1].rec.x = nebulae[1].frameCounter * nebulae[1].rec.width;
             nebulae[1].frameCounter++;
             if(nebulae[1].frameCounter >= 8) nebulae[1].frameCounter = 0;
             nebulae[1].runningTime = 0.0f;
-        }
+        }*/
 
         // Update
         if(scarfyData.pos.y <= windowDimensions[1] - scarfyData.rec.height) { // If the rectangle is not on the ground
