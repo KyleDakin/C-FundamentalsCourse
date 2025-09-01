@@ -13,12 +13,21 @@ int main() {
     Vector2 envPosition{0.0f, 0.0f};
 
     // Character variables
-    Texture2D playerTexture = LoadTexture("characters/knight_idle_spritesheet.png");
+    Texture2D playerTexture;
+    Texture2D playerIdleTexture = LoadTexture("characters/knight_idle_spritesheet.png");
+    Texture2D playerRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
     Vector2 playerPos = {
-            (float)screenDimensions[0]/2.0f - 4.0f * (0.5f * (float)playerTexture.width/6.0f),
-            (float)screenDimensions[1]/2.0f - 4.0f * (0.5f * (float)playerTexture.height)    
+            (float)screenDimensions[0]/2.0f - 4.0f * (0.5f * (float)playerIdleTexture.width/6.0f),
+            (float)screenDimensions[1]/2.0f - 4.0f * (0.5f * (float)playerIdleTexture.height)    
         };
+    float rightLeft = 1.f; // 1.f for right, -1.f for left
     float playerSpeed = 4.0f;
+
+    // Player animations
+    const int maxFrames = 6;
+    const float updateTime = 1.f / 12.f;
+    float runningTime = 0.0f;
+    int frame = 0;
 
     // Enemy variables
     Texture2D goblinTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
@@ -38,13 +47,25 @@ int main() {
 
         if(Vector2Length(direction) > 0.0f) {
             envPosition = Vector2Subtract(envPosition, Vector2Scale(Vector2Normalize(direction), playerSpeed));
+            playerTexture = playerRunningTexture;
+            if(direction.x != 0.0f) rightLeft = direction.x;
+        }else{
+            playerTexture = playerIdleTexture;
         }
 
         // Draw map
         DrawTextureEx(texture, envPosition, 0.0f, 4.0f, WHITE);
 
+        // Update animation frame
+        runningTime += GetFrameTime();
+        if (runningTime >= updateTime) {
+            runningTime = 0.0f;
+            frame++;
+            if (frame >= maxFrames) frame = 0;
+        }
+
         // Draw player
-        Rectangle source = { 0, 0, (float)playerTexture.width / 6.0f, (float)playerTexture.height };
+        Rectangle source = { frame * (float)playerTexture.width / 6.0f, 0, rightLeft * (float)playerTexture.width / 6.0f, (float)playerTexture.height };
         Rectangle dest = { playerPos.x, playerPos.y, 4.0f * (float)playerTexture.width / 6.0f, 4.0f * (float)playerTexture.height }; // x, y, width, height
         DrawTexturePro(playerTexture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
 

@@ -6,3 +6,7 @@ dest - destination rectangle
 origin - origin of the texture
 rotation - rotation of the texture
 tint - colour tint
+
+4.6 Notes
+Ternary operator
+condition ? true : false;
