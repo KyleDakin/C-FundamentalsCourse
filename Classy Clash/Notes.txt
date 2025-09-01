@@ -10,3 +10,20 @@ tint - colour tint
 4.6 Notes
 Ternary operator
 condition ? true : false;
+
+4.7 Notes
+Classes:
+User defined type
+Data members
+Methods
+Declared with class keyword
+Body of class is private by default whereas struct is public
+Hides details for maintainability
+class Goblin{
+    public:
+        void Attack();
+    private:
+        float health;
+        float damage;
+};
+Goblin goblin;

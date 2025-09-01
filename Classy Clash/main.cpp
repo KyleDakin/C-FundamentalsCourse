@@ -1,6 +1,11 @@
 #include "raylib.h"
 #include "raymath.h"
 
+class Character{
+    public:
+    private:
+};
+
 int main() {
 
     const int screenDimensions[] = {384, 384};
@@ -13,6 +18,7 @@ int main() {
     Vector2 envPosition{0.0f, 0.0f};
 
     // Character variables
+    Character player;
     Texture2D playerTexture;
     Texture2D playerIdleTexture = LoadTexture("characters/knight_idle_spritesheet.png");
     Texture2D playerRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
@@ -30,6 +36,8 @@ int main() {
     int frame = 0;
 
     // Enemy variables
+    Character goblin;
+    Character slime;
     Texture2D goblinTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
     Texture2D slimeTexture = LoadTexture("characters/slime_idle_spritesheet.png");
 
