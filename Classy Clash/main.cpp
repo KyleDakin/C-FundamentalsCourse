@@ -3,16 +3,23 @@
 
 class Character{
     public:
+        Character() = default;
         Vector2 GetWorldPosition() const { return worldPos; }
         void SetWorldPosition(Vector2 pos) { worldPos = pos; }
-        
+        void SetScreenPosition(int winWidth, int winHeight);
+        void Tick(float deltaTime);
+
     private:
-        Texture2D texture;
-        Texture2D idleTexture;
-        Texture2D runningTexture;
+        Texture2D texture{LoadTexture("characters/knight_idle_spritesheet.png")};
+        Texture2D idleTexture{LoadTexture("characters/knight_idle_spritesheet.png")};
+        Texture2D runningTexture{LoadTexture("characters/knight_run_spritesheet.png")};
+
         Vector2 screenPos;
         Vector2 worldPos;
+
+        const float speed = 4.0f;
         float rightLeft = 1.f; // 1.f for right, -1.f for left
+
         // Animation variables
         const int maxFrames = 6;
         const float updateTime = 1.f / 12.f;
@@ -20,6 +27,38 @@ class Character{
         int frame = 0;
 
 };
+
+void Character::SetScreenPosition(int winWidth, int winHeight) {
+    screenPos = {
+            (float)winWidth/2.0f - 4.0f * (0.5f * (float)texture.width/6.0f),
+            (float)winHeight/2.0f - 4.0f * (0.5f * (float)texture.height) 
+        };
+}
+
+void Character::Tick(float deltaTime) {
+
+    Vector2 direction{0.0f, 0.0f};
+    if (IsKeyDown(KEY_A))direction.x -= 1.0f;
+    if (IsKeyDown(KEY_D))direction.x += 1.0f;
+    if (IsKeyDown(KEY_W))direction.y -= 1.0f;
+    if (IsKeyDown(KEY_S))direction.y += 1.0f;
+
+    if(Vector2Length(direction) > 0.0f) {
+        worldPos = Vector2Add(worldPos, Vector2Scale(Vector2Normalize(direction), speed));
+        texture = runningTexture;
+        if(direction.x != 0.0f) rightLeft = direction.x;
+    }else{
+        texture = idleTexture;
+    }
+
+    // Update animation frame
+    runningTime += deltaTime;
+    if (runningTime >= updateTime) {
+        runningTime = 0.0f;
+        frame++;
+        if (frame >= maxFrames) frame = 0;
+    }
+}
 
 int main() {
 
