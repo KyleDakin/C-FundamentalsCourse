@@ -1,0 +1,8 @@
+4.5 Notes
+DrawTexturePro:
+Texture - sprite sheet
+Source - section of the sprite sheet
+dest - destination rectangle
+origin - origin of the texture
+rotation - rotation of the texture
+tint - colour tint

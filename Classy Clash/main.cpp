@@ -14,6 +14,10 @@ int main() {
 
     // Character variables
     Texture2D playerTexture = LoadTexture("characters/knight_idle_spritesheet.png");
+    Vector2 playerPos = {
+            (float)screenDimensions[0]/2.0f - 4.0f * (0.5f * (float)playerTexture.width/6.0f),
+            (float)screenDimensions[1]/2.0f - 4.0f * (0.5f * (float)playerTexture.height)    
+        };
     float playerSpeed = 4.0f;
 
     // Enemy variables
@@ -36,7 +40,13 @@ int main() {
             envPosition = Vector2Subtract(envPosition, Vector2Scale(Vector2Normalize(direction), playerSpeed));
         }
 
+        // Draw map
         DrawTextureEx(texture, envPosition, 0.0f, 4.0f, WHITE);
+
+        // Draw player
+        Rectangle source = { 0, 0, (float)playerTexture.width / 6.0f, (float)playerTexture.height };
+        Rectangle dest = { playerPos.x, playerPos.y, 4.0f * (float)playerTexture.width / 6.0f, 4.0f * (float)playerTexture.height }; // x, y, width, height
+        DrawTexturePro(playerTexture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
 
         EndDrawing();
     }
