@@ -3,7 +3,22 @@
 
 class Character{
     public:
+        Vector2 GetWorldPosition() const { return worldPos; }
+        void SetWorldPosition(Vector2 pos) { worldPos = pos; }
+        
     private:
+        Texture2D texture;
+        Texture2D idleTexture;
+        Texture2D runningTexture;
+        Vector2 screenPos;
+        Vector2 worldPos;
+        float rightLeft = 1.f; // 1.f for right, -1.f for left
+        // Animation variables
+        const int maxFrames = 6;
+        const float updateTime = 1.f / 12.f;
+        float runningTime = 0.0f;
+        int frame = 0;
+
 };
 
 int main() {

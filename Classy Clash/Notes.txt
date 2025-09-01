@@ -27,3 +27,7 @@ class Goblin{
         float damage;
 };
 Goblin goblin;
+
+4.8 Notes
+Getters - Accessor Methods
+Setters - Mutator Methods
