@@ -10,11 +10,13 @@ public:
     Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosition);
     virtual void Tick(float deltaTime) override;
     void SetTarget(Character* character) { target = character; }
+    void Attack(float deltaTime);
 
     Vector2 GetScreenPosition() override;
 
 private:
     Character* target = nullptr;
+    float damagePerSecond{10.0f};
 };
 
 #endif // ENEMY_H

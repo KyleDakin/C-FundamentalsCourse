@@ -10,12 +10,15 @@ public:
     virtual void Tick(float deltaTime) override;
     virtual Vector2 GetScreenPosition() override;
     Rectangle GetWeaponCollisionRec() { return weaponCollisionRec; }
+    float GetHealth() const { return health; }
+    void TakeDamage(float damage) { health -= damage; if (health <= 0.0f) Die(); }
 
 private:
     int winWidth{};
     int winHeight{};
     Texture2D weapon{LoadTexture("characters/weapon_sword.png")};
     Rectangle weaponCollisionRec{};
+    float health{100.0f};
 };
 
 #endif // CHARACTER_H

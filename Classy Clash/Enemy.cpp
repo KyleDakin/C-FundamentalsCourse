@@ -13,13 +13,27 @@ Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosit
 
 void Enemy::Tick(float deltaTime)
 {
-    if (!IsAlive()) return;
-    
+    if (!IsAlive())
+        return;
+
     velocity = Vector2Subtract(target->GetScreenPosition(), GetScreenPosition());
     BaseCharacter::Tick(deltaTime);
+
+    if (CheckCollisionRecs(GetCollisionRec(), target->GetCollisionRec()))
+    {
+        Attack(deltaTime);
+    }
 }
 
 Vector2 Enemy::GetScreenPosition()
 {
     return Vector2Subtract(worldPos, target->GetWorldPosition());
+}
+
+void Enemy::Attack(float deltaTime)
+{
+    if (target && target->IsAlive())
+    {
+        target->TakeDamage(damagePerSecond * deltaTime);
+    }
 }
