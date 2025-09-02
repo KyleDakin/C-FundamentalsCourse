@@ -6,17 +6,18 @@ class Character
 public:
     Character(Texture2D idleTexture, Texture2D runningTexture);
     Vector2 GetWorldPosition() const { return worldPos; }
-    void SetWorldPosition(Vector2 pos) { worldPos = pos; }
     void SetScreenPosition(int winWidth, int winHeight);
     void Tick(float deltaTime);
+    void UndoMovement();
 
 private:
-    Texture2D texture{LoadTexture("characters/knight_idle_spritesheet.png")};
-    Texture2D idleTexture{LoadTexture("characters/knight_idle_spritesheet.png")};
-    Texture2D runningTexture{LoadTexture("characters/knight_run_spritesheet.png")};
+    Texture2D texture{};
+    Texture2D idleTexture{};
+    Texture2D runningTexture{};
 
     Vector2 screenPos{};
     Vector2 worldPos{};
+    Vector2 worldPosLastFrame{};
 
     float speed = 4.0f;
     float rightLeft = 1.f; // 1.f for right, -1.f for left

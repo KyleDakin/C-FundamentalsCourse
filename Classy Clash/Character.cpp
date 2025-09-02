@@ -4,8 +4,8 @@ Character::Character(Texture2D idleTexture, Texture2D runningTexture)
     : idleTexture(idleTexture), runningTexture(runningTexture)
 {
     // Constructor implementation
-    this->idleTexture = idleTexture;
-    this->runningTexture = runningTexture;
+    idleTexture = idleTexture;
+    runningTexture = runningTexture;
     width = (float)idleTexture.width / maxFrames;
     height = (float)idleTexture.height;
 }
@@ -32,6 +32,7 @@ void Character::Tick(float deltaTime)
 
     if (Vector2Length(direction) > 0.0f)
     {
+        worldPosLastFrame = worldPos;
         worldPos = Vector2Add(worldPos, Vector2Scale(Vector2Normalize(direction), speed));
         texture = runningTexture;
         if (direction.x != 0.0f)
@@ -56,4 +57,9 @@ void Character::Tick(float deltaTime)
     Rectangle source = {frame * width, 0, rightLeft * width, height};
     Rectangle dest = {screenPos.x, screenPos.y, 4.0f * width, 4.0f * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
+}
+
+void Character::UndoMovement()
+{
+    worldPos = worldPosLastFrame;
 }
