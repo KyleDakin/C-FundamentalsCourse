@@ -59,7 +59,7 @@ void Character::Tick(float deltaTime)
 
     DrawRectangleLines(weaponCollisionRec.x, weaponCollisionRec.y, weaponCollisionRec.width, weaponCollisionRec.height, RED);
 
-    if(health < 0.0f)
+    if(health <= 0.0f)
     {
         Die();
     }

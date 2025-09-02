@@ -46,3 +46,18 @@ Pure Virtual functions
 eg
 virtual Vector2 GetScreenPosition() = 0;
 only needs to be declared not defined
+
+4.29 Notes
+C-Style String
+char sword[] = "sword"; 
+Array of char
+Null terminated ('s','w','o','r','d','\0') - '\0' is the null character
+
+In C++
+#include <string>
+std::string damage = "Damage: ";
+damage.append("BIG") -> "Damage: BIG"
+damage.append(std::to_string(12)) -> "Damage: 12"
+damage.append(std::to_string(12.4578f)) -> "Damage: 12.457800" (floats are 6d.p.)
+damage.append(std::to_string(12.4578f), 0, 5) -> "Damage: 12.45" (0 is starting point, 5 is number of characters including decimal point)
+damage.c_str() -> returns c style string

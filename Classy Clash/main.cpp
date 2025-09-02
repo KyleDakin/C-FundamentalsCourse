@@ -3,6 +3,7 @@
 #include "Character.h"
 #include "Prop.h"
 #include "Enemy.h"
+#include <string>
 
 int main()
 {
@@ -86,6 +87,16 @@ int main()
                 player.UndoMovement();
                 break; // Break out of the loop if a collision is detected because no point checking against more than one if we are already colliding
             }
+        }
+
+        if(player.IsAlive()){
+            std::string playerHealth = "Health: ";
+            playerHealth.append(std::to_string(player.GetHealth()), 0, 5);
+            DrawText(playerHealth.c_str(), 10, 10, 20, BLACK);
+        }else{
+            DrawText("You Died!", screenDimensions[0] / 2 - MeasureText("You Died!", 40) / 2, screenDimensions[1] / 2 - 20, 40, RED);
+            EndDrawing();
+            continue;
         }
 
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
