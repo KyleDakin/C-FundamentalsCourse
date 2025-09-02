@@ -12,5 +12,6 @@ Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosit
 
 void Enemy::Tick(float deltaTime)
 {
+    screenPos = Vector2Subtract(worldPos, target->GetWorldPosition());
     BaseCharacter::Tick(deltaTime);
 }
