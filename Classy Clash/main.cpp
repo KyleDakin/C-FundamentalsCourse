@@ -20,9 +20,16 @@ int main()
     Texture2D knightRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
     Character player {knightIdleTexture, knightRunningTexture, screenDimensions[0], screenDimensions[1]};
 
-    // Sword
-    Texture2D swordTexture = LoadTexture("characters/weapon_sword.png");
-    Prop sword {swordTexture, {100.0f, 100.0f}};
+    // Props
+    Texture2D bushTexture = LoadTexture("nature_tileset/bush.png");
+    Texture2D logTexture = LoadTexture("nature_tileset/log.png");
+    Texture2D rockTexture = LoadTexture("nature_tileset/rock.png");
+    Texture2D signTexture = LoadTexture("nature_tileset/sign.png");
+
+    Prop bush {bushTexture, {100.0f, 100.0f}};
+    Prop log {logTexture, {200.0f, 100.0f}};
+    Prop rock {rockTexture, {300.0f, 100.0f}};
+    Prop sign {signTexture, {400.0f, 100.0f}};
 
     // Goblin
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
@@ -46,7 +53,11 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
-        sword.Draw();
+        Vector2 playerPos = player.GetWorldPosition();
+        bush.Draw(playerPos);
+        log.Draw(playerPos);
+        rock.Draw(playerPos);
+        sign.Draw(playerPos);
         //goblin.Tick(deltaTime);
         //slime.Tick(deltaTime);
 
@@ -67,7 +78,10 @@ int main()
     UnloadTexture(knightIdleTexture);
     UnloadTexture(knightRunningTexture);
 
-    UnloadTexture(swordTexture);
+    UnloadTexture(bushTexture);
+    UnloadTexture(logTexture);
+    UnloadTexture(rockTexture);
+    UnloadTexture(signTexture);
 
     UnloadTexture(goblinIdleTexture);
     UnloadTexture(goblinRunningTexture);
