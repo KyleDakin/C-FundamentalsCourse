@@ -11,6 +11,8 @@ public:
     virtual void Tick(float deltaTime) override;
     void SetTarget(Character* character) { target = character; }
 
+    Vector2 GetScreenPosition() override;
+
 private:
     Character* target = nullptr;
 };

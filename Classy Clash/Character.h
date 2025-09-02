@@ -6,12 +6,13 @@
 class Character : public BaseCharacter
 {
 public:
-    Character(int winWidth, int winHeight);
+    Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight);
     virtual void Tick(float deltaTime) override;
-    Vector2 GetScreenPosition() const { return screenPos; }
+    Vector2 GetScreenPosition() override;
 
 private:
-    
+    int winWidth{};
+    int winHeight{};
 };
 
 #endif // CHARACTER_H

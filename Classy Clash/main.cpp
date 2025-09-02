@@ -17,31 +17,35 @@ int main()
     const float mapScale = 4.0f;
 
     // Knight
-    Character player {screenDimensions[0], screenDimensions[1]};
+    Character player {
+        LoadTexture("characters/knight_idle_spritesheet.png"),
+        LoadTexture("characters/knight_run_spritesheet.png"),
+        screenDimensions[0],
+        screenDimensions[1]
+    };
 
     // Goblin
-    Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
-    Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
-    Enemy goblin {goblinIdleTexture, goblinRunningTexture, Vector2{}};
+    Enemy goblin {
+        LoadTexture("characters/goblin_idle_spritesheet.png"),
+        LoadTexture("characters/goblin_run_spritesheet.png"),
+        Vector2{}
+    };
     goblin.SetTarget(&player);
 
     // Slime
-    Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
-    Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
-    Enemy slime {slimeIdleTexture, slimeRunningTexture, Vector2{}};
+    Enemy slime {
+        LoadTexture("characters/slime_idle_spritesheet.png"),
+        LoadTexture("characters/slime_run_spritesheet.png"),
+        Vector2{}
+    };
     slime.SetTarget(&player);
 
     // Props
-    Texture2D bushTexture = LoadTexture("nature_tileset/bush.png");
-    Texture2D logTexture = LoadTexture("nature_tileset/log.png");
-    Texture2D rockTexture = LoadTexture("nature_tileset/rock.png");
-    Texture2D signTexture = LoadTexture("nature_tileset/sign.png");
-
     Prop props[4] = {
-        Prop(bushTexture, {600.0f, 600.0f}),
-        Prop(logTexture, {200.0f, 500.0f}),
-        Prop(rockTexture, {300.0f, 400.0f}),
-        Prop(signTexture, {400.0f, 200.0f})
+        Prop(LoadTexture("nature_tileset/bush.png"), {300.0f, 300.0f}),
+        Prop(LoadTexture("nature_tileset/log.png"), {800.0f, 300.0f}),
+        Prop(LoadTexture("nature_tileset/rock.png"), {300.0f, 800.0f}),
+        Prop(LoadTexture("nature_tileset/sign.png"), {800.0f, 800.0f})
     };
 
     while (!WindowShouldClose())
@@ -59,12 +63,6 @@ int main()
         goblin.Tick(deltaTime);
         slime.Tick(deltaTime); 
 
-        Vector2 playerPos = player.GetWorldPosition();
-        for (Prop prop : props)
-        {
-            prop.Draw(playerPos);
-        }
-
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||
             player.GetWorldPosition().y < 0.0f || 
@@ -73,6 +71,12 @@ int main()
         {
             player.UndoMovement();
         }
+
+        Vector2 playerPos = player.GetWorldPosition();
+        for (Prop prop : props)
+        {
+            prop.Draw(playerPos);
+        }       
 
         // Player collision with props
         for (Prop prop : props)
@@ -88,17 +92,5 @@ int main()
     }
 
     UnloadTexture(mapTexture);
-
-    UnloadTexture(bushTexture);
-    UnloadTexture(logTexture);
-    UnloadTexture(rockTexture);
-    UnloadTexture(signTexture);
-
-    UnloadTexture(goblinIdleTexture);
-    UnloadTexture(goblinRunningTexture);
-
-    UnloadTexture(slimeIdleTexture);
-    UnloadTexture(slimeRunningTexture);
-
     CloseWindow();
 }

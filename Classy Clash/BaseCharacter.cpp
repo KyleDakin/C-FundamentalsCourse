@@ -7,7 +7,7 @@ BaseCharacter::BaseCharacter()
 
 Rectangle BaseCharacter::GetCollisionRec()
 {
-    return Rectangle{ screenPos.x, screenPos.y, width * scale, height * scale };
+    return Rectangle{ GetScreenPosition().x, GetScreenPosition().y, width * scale, height * scale };
 }
 
 void BaseCharacter::UndoMovement()
@@ -29,8 +29,16 @@ void BaseCharacter::Tick(float deltaTime)
             frame = 0;
     }
 
-    // Draw enemy
+    if (Vector2Length(velocity) != 0.0f)
+    {
+        worldPos = Vector2Add(worldPos, Vector2Scale(Vector2Normalize(velocity), speed));
+        rightLeft = velocity.x < 0.f ? -1.f : 1.f;
+        texture = running;
+    }
+    else texture = idle;
+    velocity = {};
+
     Rectangle source = {frame * width, 0, rightLeft * width, height};
-    Rectangle dest = {screenPos.x, screenPos.y, scale * width, scale * height}; // x, y, width, height
+    Rectangle dest = {GetScreenPosition().x, GetScreenPosition().y, scale * width, scale * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
 }

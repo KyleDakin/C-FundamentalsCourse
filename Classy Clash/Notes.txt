@@ -40,3 +40,9 @@ float damage{10.f}
 float* ptr = &damage; //referencing pointer
 float howMuch = *ptr // dereferencing
 goblin->getWorldPos() - arrow operator - can access functions of the pointer
+
+4.25 Notes
+Pure Virtual functions
+eg
+virtual Vector2 GetScreenPosition() = 0;
+only needs to be declared not defined

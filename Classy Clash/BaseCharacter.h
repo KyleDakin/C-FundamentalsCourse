@@ -13,15 +13,16 @@ public:
     void UndoMovement();
 
     virtual void Tick(float deltaTime);
+    virtual Vector2 GetScreenPosition() = 0;
 
 protected:
-    Texture2D texture{LoadTexture("characters/knight_idle_spritesheet.png")};
-    Texture2D idleTexture{LoadTexture("characters/knight_idle_spritesheet.png")};
-    Texture2D runningTexture{LoadTexture("characters/knight_run_spritesheet.png")};
+    Texture2D texture{};
+    Texture2D idle{};
+    Texture2D running{};
 
     Vector2 worldPos{};
-    Vector2 screenPos{};
     Vector2 worldPosLastFrame{};
+    Vector2 velocity{};
 
     float speed = 4.0f;
     float rightLeft = 1.f;
