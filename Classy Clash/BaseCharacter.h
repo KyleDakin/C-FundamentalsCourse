@@ -8,15 +8,17 @@ class BaseCharacter
 {
 public:
     BaseCharacter();
-    virtual Vector2 GetWorldPosition() { return worldPos; };
-    virtual Rectangle GetCollisionRec();
-    virtual void UndoMovement();
+    Vector2 GetWorldPosition() { return worldPos; };
+    Rectangle GetCollisionRec();
+    void UndoMovement();
+
+    virtual void Tick(float deltaTime);
 
 protected:
-    Texture2D texture{};
-    Texture2D idleTexture{};
-    Texture2D runningTexture{};
-    
+    Texture2D texture{LoadTexture("characters/knight_idle_spritesheet.png")};
+    Texture2D idleTexture{LoadTexture("characters/knight_idle_spritesheet.png")};
+    Texture2D runningTexture{LoadTexture("characters/knight_run_spritesheet.png")};
+
     Vector2 worldPos{};
     Vector2 screenPos{};
     Vector2 worldPosLastFrame{};

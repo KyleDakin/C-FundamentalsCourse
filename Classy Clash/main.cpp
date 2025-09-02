@@ -17,9 +17,7 @@ int main()
     const float mapScale = 4.0f;
 
     // Knight
-    Texture2D knightIdleTexture = LoadTexture("characters/knight_idle_spritesheet.png");
-    Texture2D knightRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
-    Character player {knightIdleTexture, knightRunningTexture, screenDimensions[0], screenDimensions[1]};
+    Character player {screenDimensions[0], screenDimensions[1]};
 
     // Goblin
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
@@ -88,9 +86,6 @@ int main()
     }
 
     UnloadTexture(mapTexture);
-
-    UnloadTexture(knightIdleTexture);
-    UnloadTexture(knightRunningTexture);
 
     UnloadTexture(bushTexture);
     UnloadTexture(logTexture);
