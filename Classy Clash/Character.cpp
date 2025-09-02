@@ -54,3 +54,8 @@ void Character::UndoMovement()
 {
     worldPos = worldPosLastFrame;
 }
+
+Rectangle Character::GetCollisionRec()
+{
+    return Rectangle{ screenPos.x, screenPos.y, scale * width, scale * height };
+}

@@ -2,6 +2,7 @@
 #include "raymath.h"
 #include "Character.h"
 #include "Prop.h"
+#include "Enemy.h"
 
 int main()
 {
@@ -20,26 +21,28 @@ int main()
     Texture2D knightRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
     Character player {knightIdleTexture, knightRunningTexture, screenDimensions[0], screenDimensions[1]};
 
+    // Goblin
+    Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
+    Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
+    Enemy goblin {goblinIdleTexture, goblinRunningTexture};
+
+    // Slime
+    Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
+    Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
+    Enemy slime {slimeIdleTexture, slimeRunningTexture};
+
     // Props
     Texture2D bushTexture = LoadTexture("nature_tileset/bush.png");
     Texture2D logTexture = LoadTexture("nature_tileset/log.png");
     Texture2D rockTexture = LoadTexture("nature_tileset/rock.png");
     Texture2D signTexture = LoadTexture("nature_tileset/sign.png");
 
-    Prop bush {bushTexture, {100.0f, 100.0f}};
-    Prop log {logTexture, {200.0f, 100.0f}};
-    Prop rock {rockTexture, {300.0f, 100.0f}};
-    Prop sign {signTexture, {400.0f, 100.0f}};
-
-    // Goblin
-    Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
-    Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
-    Character goblin {goblinIdleTexture, goblinRunningTexture, screenDimensions[0], screenDimensions[1]};
-
-    // Slime
-    Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
-    Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
-    Character slime {slimeIdleTexture, slimeRunningTexture, screenDimensions[0], screenDimensions[1]};
+    Prop props[4] = {
+        Prop(bushTexture, {600.0f, 600.0f}),
+        Prop(logTexture, {200.0f, 500.0f}),
+        Prop(rockTexture, {300.0f, 400.0f}),
+        Prop(signTexture, {400.0f, 200.0f})
+    };
 
     while (!WindowShouldClose())
     {
@@ -53,13 +56,12 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
+
         Vector2 playerPos = player.GetWorldPosition();
-        bush.Draw(playerPos);
-        log.Draw(playerPos);
-        rock.Draw(playerPos);
-        sign.Draw(playerPos);
-        //goblin.Tick(deltaTime);
-        //slime.Tick(deltaTime);
+        for (Prop prop : props)
+        {
+            prop.Draw(playerPos);
+        }
 
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||
@@ -68,6 +70,16 @@ int main()
             player.GetWorldPosition().y + screenDimensions[1] > mapTexture.height * mapScale )
         {
             player.UndoMovement();
+        }
+
+        // Player collision with props
+        for (Prop prop : props)
+        {
+            if (CheckCollisionRecs(player.GetCollisionRec(), prop.GetCollisionRec(playerPos)))
+            {
+                player.UndoMovement();
+                break; // Break out of the loop if a collision is detected because no point checking against more than one if we are already colliding
+            }
         }
 
         EndDrawing();
