@@ -4,10 +4,6 @@ class Enemy : public BaseCharacter
 {
 public:
     Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosition);
-    void Tick(float deltaTime);
-    Vector2 GetWorldPosition() const;
-    Rectangle GetCollisionRec();
-    void UndoMovement();
 
 private:
     Texture2D texture{};

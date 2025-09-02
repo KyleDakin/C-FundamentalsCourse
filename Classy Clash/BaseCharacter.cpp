@@ -1,5 +1,10 @@
 #include "BaseCharacter.h"
 
+BaseCharacter::BaseCharacter()
+{
+    // Constructor implementation
+}
+
 Vector2 BaseCharacter::GetWorldPosition()
 {
     return worldPos;

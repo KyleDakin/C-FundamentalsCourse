@@ -4,11 +4,6 @@ class Character : public BaseCharacter
 {
 public:
     Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight);
-    Vector2 GetWorldPosition() const { return worldPos; }
-    Rectangle GetCollisionRec();
-
-    void Tick(float deltaTime);
-    void UndoMovement();
 
 private:
     Texture2D texture{};

@@ -1,10 +1,14 @@
 #include "raylib.h"
 #include "raymath.h"
 
-class BaseCharacter
+#ifndef BASE_CHARACTER_H
+#define BASE_CHARACTER_H
+
+class BaseCharacter 
 {
 public:
-    BaseCharacter(Texture2D idleTex, Texture2D runningTex);
+    BaseCharacter();
+    void Tick(float deltaTime);
     virtual Vector2 GetWorldPosition();
     virtual Rectangle GetCollisionRec();
     virtual void UndoMovement();
@@ -28,3 +32,5 @@ protected:
     float height = 0.0f;
     float scale = 4.0f;
 };
+
+#endif // BASE_CHARACTER_H
