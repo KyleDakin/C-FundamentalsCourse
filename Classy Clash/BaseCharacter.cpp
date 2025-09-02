@@ -41,4 +41,5 @@ void BaseCharacter::Tick(float deltaTime)
     Rectangle source = {frame * width, 0, rightLeft * width, height};
     Rectangle dest = {GetScreenPosition().x, GetScreenPosition().y, scale * width, scale * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
+
 }

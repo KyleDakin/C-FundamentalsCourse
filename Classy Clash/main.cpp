@@ -60,8 +60,8 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
-        goblin.Tick(deltaTime);
-        slime.Tick(deltaTime); 
+        //goblin.Tick(deltaTime);
+        //slime.Tick(deltaTime); 
 
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||

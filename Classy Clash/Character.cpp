@@ -23,6 +23,38 @@ void Character::Tick(float deltaTime)
         velocity.y += 1.0f;
         
     BaseCharacter::Tick(deltaTime);
+
+    Vector2 origin{};
+    Vector2 offset{};
+    float rotation{};
+    if(rightLeft > 0.0f){
+        origin = {0.f, weapon.height * scale};
+        offset = {35.f, 55.f};
+        weaponCollisionRec = {
+            GetScreenPosition().x + offset.x,
+            GetScreenPosition().y + offset.y - weapon.height * scale,
+            weapon.width * scale,
+            weapon.height * scale
+        };
+        rotation = 35.0f;
+    }else{
+        origin = {weapon.width * scale, weapon.height * scale};
+        offset = {25.f, 55.f};
+        weaponCollisionRec = {
+            GetScreenPosition().x + offset.x - weapon.width * scale,
+            GetScreenPosition().y + offset.y - weapon.height * scale,
+            weapon.width * scale,
+            weapon.height * scale
+        };
+        rotation = -35.0f;
+    }
+
+    // Draw weapon
+    Rectangle source = {0.f, 0.f, weapon.width * rightLeft, static_cast<float>(weapon.height)};
+    Rectangle dest = {GetScreenPosition().x + offset.x, GetScreenPosition().y + offset.y, weapon.width * scale, weapon.height * scale};
+    DrawTexturePro(weapon, source, dest, origin, rotation, WHITE);
+
+    DrawRectangleLines(weaponCollisionRec.x, weaponCollisionRec.y, weaponCollisionRec.width, weaponCollisionRec.height, RED);
 }
 
 Vector2 Character::GetScreenPosition()
