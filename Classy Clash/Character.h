@@ -1,7 +1,6 @@
-#include "raylib.h"
-#include "raymath.h"
+#include "BaseCharacter.h"
 
-class Character
+class Character : public BaseCharacter
 {
 public:
     Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight);

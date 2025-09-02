@@ -24,12 +24,12 @@ int main()
     // Goblin
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
     Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
-    Enemy goblin {goblinIdleTexture, goblinRunningTexture};
+    Enemy goblin {goblinIdleTexture, goblinRunningTexture, Vector2{}};
 
     // Slime
     Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
     Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
-    Enemy slime {slimeIdleTexture, slimeRunningTexture};
+    Enemy slime {slimeIdleTexture, slimeRunningTexture, Vector2{}};
 
     // Props
     Texture2D bushTexture = LoadTexture("nature_tileset/bush.png");
@@ -56,6 +56,8 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
+        goblin.Tick(deltaTime);
+        slime.Tick(deltaTime); 
 
         Vector2 playerPos = player.GetWorldPosition();
         for (Prop prop : props)
