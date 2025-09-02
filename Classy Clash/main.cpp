@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "Character.h"
+#include "Prop.h"
 
 int main()
 {
@@ -14,10 +15,14 @@ int main()
     Vector2 envPosition{0.0f, 0.0f};
     const float mapScale = 4.0f;
 
-    // Character variables
+    // Knight
     Texture2D knightIdleTexture = LoadTexture("characters/knight_idle_spritesheet.png");
     Texture2D knightRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
     Character player {knightIdleTexture, knightRunningTexture, screenDimensions[0], screenDimensions[1]};
+
+    // Sword
+    Texture2D swordTexture = LoadTexture("characters/weapon_sword.png");
+    Prop sword {swordTexture, {100.0f, 100.0f}};
 
     // Goblin
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
@@ -41,6 +46,7 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
+        sword.Draw();
         //goblin.Tick(deltaTime);
         //slime.Tick(deltaTime);
 
@@ -60,6 +66,8 @@ int main()
 
     UnloadTexture(knightIdleTexture);
     UnloadTexture(knightRunningTexture);
+
+    UnloadTexture(swordTexture);
 
     UnloadTexture(goblinIdleTexture);
     UnloadTexture(goblinRunningTexture);

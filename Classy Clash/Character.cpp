@@ -1,15 +1,12 @@
 #include "Character.h"
 
-Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight)
+Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight) : 
+    idleTexture(idleTexture), runningTexture(runningTexture)
 {
     // Constructor implementation
-    idleTexture = idleTexture;
-    runningTexture = runningTexture;
-
     screenPos = {
         static_cast<float>(winWidth) / 2.0f - scale * (0.5f * width),
-        static_cast<float>(winHeight) / 2.0f - scale * (0.5f * height)
-    };
+        static_cast<float>(winHeight) / 2.0f - scale * (0.5f * height)};
 
     width = static_cast<float>(idleTexture.width) / maxFrames;
     height = static_cast<float>(idleTexture.height);
@@ -17,7 +14,6 @@ Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWid
 
 void Character::Tick(float deltaTime)
 {
-
     Vector2 direction{0.0f, 0.0f};
     if (IsKeyDown(KEY_A))
         direction.x -= 1.0f;
@@ -36,10 +32,7 @@ void Character::Tick(float deltaTime)
         if (direction.x != 0.0f)
             rightLeft = direction.x;
     }
-    else
-    {
-        texture = idleTexture;
-    }
+    else texture = idleTexture;
 
     // Update animation frame
     runningTime += deltaTime;
