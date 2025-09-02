@@ -57,8 +57,6 @@ void Character::Tick(float deltaTime)
     Rectangle dest = {GetScreenPosition().x + offset.x, GetScreenPosition().y + offset.y, weapon.width * scale, weapon.height * scale};
     DrawTexturePro(weapon, source, dest, origin, rotation, WHITE);
 
-    DrawRectangleLines(weaponCollisionRec.x, weaponCollisionRec.y, weaponCollisionRec.width, weaponCollisionRec.height, RED);
-
     if(health <= 0.0f)
     {
         Die();

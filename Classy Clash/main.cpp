@@ -28,18 +28,21 @@ int main()
     // Goblin
     Enemy goblin {
         LoadTexture("characters/goblin_idle_spritesheet.png"),
-        LoadTexture("characters/goblin_run_spritesheet.png"),
-        Vector2{}
+        LoadTexture("characters/goblin_run_spritesheet.png")
     };
-    goblin.SetTarget(&player);
 
     // Slime
     Enemy slime {
         LoadTexture("characters/slime_idle_spritesheet.png"),
-        LoadTexture("characters/slime_run_spritesheet.png"),
-        Vector2{}
+        LoadTexture("characters/slime_run_spritesheet.png")
     };
-    slime.SetTarget(&player);
+
+    Enemy* enemies[]{&goblin, &slime, &goblin, &slime, &goblin, &slime, &goblin, &slime, &goblin, &slime};
+    for (Enemy* enemy : enemies)
+    {
+        enemy->SetSpawnPosition({static_cast<float>(GetRandomValue(0, mapTexture.width)), static_cast<float>(GetRandomValue(0, mapTexture.height))});
+        enemy->SetTarget(&player);
+    }
 
     // Props
     Prop props[4] = {
@@ -61,8 +64,10 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
-        goblin.Tick(deltaTime);
-        slime.Tick(deltaTime); 
+        for (Enemy* enemy : enemies)
+        {
+            enemy->Tick(deltaTime);
+        }
 
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||
@@ -101,13 +106,12 @@ int main()
 
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
         {
-            if (CheckCollisionRecs(player.GetWeaponCollisionRec(), goblin.GetCollisionRec()))
+            for (Enemy* enemy : enemies)
             {
-                goblin.Die();
-            }
-            if (CheckCollisionRecs(player.GetWeaponCollisionRec(), slime.GetCollisionRec()))
-            {
-                slime.Die();
+                if (CheckCollisionRecs(player.GetWeaponCollisionRec(), enemy->GetCollisionRec()))
+                {
+                    enemy->Die();
+                }
             }
         }
 

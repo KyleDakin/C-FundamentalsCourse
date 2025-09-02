@@ -1,14 +1,13 @@
 #include "Enemy.h"
 
-Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosition)
+Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture)
 {
     texture = idleTexture;
     idle = idleTexture;
     running = runningTexture;
-    worldPos = spawnPosition;
     width = static_cast<float>(idleTexture.width) / maxFrames;
     height = static_cast<float>(idleTexture.height);
-    speed = 3.5f;
+    speed = 2.0f;
 }
 
 void Enemy::Tick(float deltaTime)
@@ -17,6 +16,8 @@ void Enemy::Tick(float deltaTime)
         return;
 
     velocity = Vector2Subtract(target->GetScreenPosition(), GetScreenPosition());
+    if(Vector2Length(velocity) < radius)
+        velocity = {};
     BaseCharacter::Tick(deltaTime);
 
     if (CheckCollisionRecs(GetCollisionRec(), target->GetCollisionRec()))
