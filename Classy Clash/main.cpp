@@ -23,11 +23,13 @@ int main()
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
     Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
     Enemy goblin {goblinIdleTexture, goblinRunningTexture, Vector2{}};
+    goblin.SetTarget(&player);
 
     // Slime
     Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
     Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
     Enemy slime {slimeIdleTexture, slimeRunningTexture, Vector2{}};
+    slime.SetTarget(&player);
 
     // Props
     Texture2D bushTexture = LoadTexture("nature_tileset/bush.png");

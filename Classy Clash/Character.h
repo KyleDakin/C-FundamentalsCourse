@@ -1,3 +1,6 @@
+#ifndef CHARACTER_H
+#define CHARACTER_H
+
 #include "BaseCharacter.h"
 
 class Character : public BaseCharacter
@@ -9,3 +12,5 @@ public:
 private:
     
 };
+
+#endif // CHARACTER_H

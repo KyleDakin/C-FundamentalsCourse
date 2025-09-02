@@ -34,3 +34,9 @@ Setters - Mutator Methods
 
 4.14 Notes
 static_cast<Type> checks type being cast to/from first to prevent errors
+
+4.22 Notes
+float damage{10.f}
+float* ptr = &damage; //referencing pointer
+float howMuch = *ptr // dereferencing
+goblin->getWorldPos() - arrow operator - can access functions of the pointer
