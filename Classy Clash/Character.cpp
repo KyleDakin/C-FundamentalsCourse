@@ -1,20 +1,18 @@
 #include "Character.h"
 
-Character::Character(Texture2D idleTexture, Texture2D runningTexture)
-    : idleTexture(idleTexture), runningTexture(runningTexture)
+Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight)
 {
     // Constructor implementation
     idleTexture = idleTexture;
     runningTexture = runningTexture;
-    width = (float)idleTexture.width / maxFrames;
-    height = (float)idleTexture.height;
-}
 
-void Character::SetScreenPosition(int winWidth, int winHeight)
-{
     screenPos = {
-        (float)winWidth / 2.0f - 4.0f * (0.5f * width),
-        (float)winHeight / 2.0f - 4.0f * (0.5f * height)};
+        static_cast<float>(winWidth) / 2.0f - scale * (0.5f * width),
+        static_cast<float>(winHeight) / 2.0f - scale * (0.5f * height)
+    };
+
+    width = static_cast<float>(idleTexture.width) / maxFrames;
+    height = static_cast<float>(idleTexture.height);
 }
 
 void Character::Tick(float deltaTime)
@@ -55,7 +53,7 @@ void Character::Tick(float deltaTime)
 
     // Draw player
     Rectangle source = {frame * width, 0, rightLeft * width, height};
-    Rectangle dest = {screenPos.x, screenPos.y, 4.0f * width, 4.0f * height}; // x, y, width, height
+    Rectangle dest = {screenPos.x, screenPos.y, scale * width, scale * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
 }
 

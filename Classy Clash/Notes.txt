@@ -31,3 +31,6 @@ Goblin goblin;
 4.8 Notes
 Getters - Accessor Methods
 Setters - Mutator Methods
+
+4.14 Notes
+static_cast<Type> checks type being cast to/from first to prevent errors

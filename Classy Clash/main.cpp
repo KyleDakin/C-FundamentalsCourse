@@ -17,18 +17,17 @@ int main()
     // Character variables
     Texture2D knightIdleTexture = LoadTexture("characters/knight_idle_spritesheet.png");
     Texture2D knightRunningTexture = LoadTexture("characters/knight_run_spritesheet.png");
-    Character player {knightIdleTexture, knightRunningTexture};
-    player.SetScreenPosition(screenDimensions[0], screenDimensions[1]);   
+    Character player {knightIdleTexture, knightRunningTexture, screenDimensions[0], screenDimensions[1]};
 
     // Goblin
     Texture2D goblinIdleTexture = LoadTexture("characters/goblin_idle_spritesheet.png");
     Texture2D goblinRunningTexture = LoadTexture("characters/goblin_run_spritesheet.png");
-    Character goblin {goblinIdleTexture, goblinRunningTexture};
+    Character goblin {goblinIdleTexture, goblinRunningTexture, screenDimensions[0], screenDimensions[1]};
 
     // Slime
     Texture2D slimeIdleTexture = LoadTexture("characters/slime_idle_spritesheet.png");
     Texture2D slimeRunningTexture = LoadTexture("characters/slime_run_spritesheet.png");
-    Character slime {slimeIdleTexture, slimeRunningTexture};
+    Character slime {slimeIdleTexture, slimeRunningTexture, screenDimensions[0], screenDimensions[1]};
 
     while (!WindowShouldClose())
     {
@@ -42,14 +41,14 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
-        goblin.Tick(deltaTime);
-        slime.Tick(deltaTime);
+        //goblin.Tick(deltaTime);
+        //slime.Tick(deltaTime);
 
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||
             player.GetWorldPosition().y < 0.0f || 
             player.GetWorldPosition().x + screenDimensions[0] > mapTexture.width * mapScale ||
-            player.GetWorldPosition().y + screenDimensions[1] > mapTexture.height * mapScale)
+            player.GetWorldPosition().y + screenDimensions[1] > mapTexture.height * mapScale )
         {
             player.UndoMovement();
         }

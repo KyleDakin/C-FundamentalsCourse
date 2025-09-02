@@ -4,9 +4,9 @@
 class Character
 {
 public:
-    Character(Texture2D idleTexture, Texture2D runningTexture);
+    Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight);
     Vector2 GetWorldPosition() const { return worldPos; }
-    void SetScreenPosition(int winWidth, int winHeight);
+    
     void Tick(float deltaTime);
     void UndoMovement();
 
@@ -29,4 +29,5 @@ private:
     int frame = 0;
     float width = 0.0f;
     float height = 0.0f;
+    float scale = 4.0f;
 };
