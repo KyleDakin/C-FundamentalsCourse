@@ -1,9 +1,11 @@
 #include "Character.h"
 
-Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight) : 
-    idleTexture(idleTexture), runningTexture(runningTexture)
+Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight)
 {
     // Constructor implementation
+    texture = idleTexture;
+    idleTexture = idleTexture;
+    runningTexture = runningTexture;
     screenPos = {
         static_cast<float>(winWidth) / 2.0f - scale * (0.5f * width),
         static_cast<float>(winHeight) / 2.0f - scale * (0.5f * height)};
@@ -49,10 +51,3 @@ void Character::Tick(float deltaTime)
     Rectangle dest = {screenPos.x, screenPos.y, scale * width, scale * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
 }
-
-void Character::UndoMovement()
-{
-    worldPos = worldPosLastFrame;
-}
-
-Rectangle Character::GetCollisionRec()

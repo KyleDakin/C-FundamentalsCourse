@@ -1,7 +1,11 @@
 #include "Enemy.h"
 
-Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture) : idleTexture(idleTexture), runningTexture(runningTexture)
+Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosition)
 {
+    texture = idleTexture;
+    idleTexture = idleTexture;
+    runningTexture = runningTexture;
+    worldPos = spawnPosition;
     width = static_cast<float>(idleTexture.width) / maxFrames;
     height = static_cast<float>(idleTexture.height);
 }
@@ -34,19 +38,4 @@ void Enemy::Tick(float deltaTime)
     Rectangle source = {frame * width, 0, rightLeft * width, height};
     Rectangle dest = {screenPos.x, screenPos.y, scale * width, scale * height}; // x, y, width, height
     DrawTexturePro(texture, source, dest, Vector2{}, 0.0f, WHITE); // texture, source, dest, origin, rotation, tint
-}
-
-Vector2 Enemy::GetWorldPosition() const
-{
-    return worldPos;
-}
-
-Rectangle Enemy::GetCollisionRec()
-{
-    return Rectangle{ worldPos.x, worldPos.y, static_cast<float>(idleTexture.width), static_cast<float>(idleTexture.height) };
-}
-
-void Enemy::UndoMovement()
-{
-    worldPos = screenPos;
 }
