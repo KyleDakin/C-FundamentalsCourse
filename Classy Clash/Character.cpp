@@ -13,6 +13,8 @@ Character::Character(Texture2D idleTexture, Texture2D runningTexture, int winWid
 
 void Character::Tick(float deltaTime)
 {
+    if (!IsAlive())return;
+
     if (IsKeyDown(KEY_A))
         velocity.x -= 1.0f;
     if (IsKeyDown(KEY_D))
@@ -36,7 +38,8 @@ void Character::Tick(float deltaTime)
             weapon.width * scale,
             weapon.height * scale
         };
-        rotation = 35.0f;
+        rotation = (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) ? 35.0f : 0;
+
     }else{
         origin = {weapon.width * scale, weapon.height * scale};
         offset = {25.f, 55.f};
@@ -46,7 +49,7 @@ void Character::Tick(float deltaTime)
             weapon.width * scale,
             weapon.height * scale
         };
-        rotation = -35.0f;
+        rotation = (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) ? -35.0f : 0;
     }
 
     // Draw weapon

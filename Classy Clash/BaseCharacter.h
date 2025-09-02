@@ -11,6 +11,8 @@ public:
     Vector2 GetWorldPosition() { return worldPos; };
     Rectangle GetCollisionRec();
     void UndoMovement();
+    bool IsAlive() { return isAlive; };
+    void Die() { isAlive = false; };
 
     virtual void Tick(float deltaTime);
     virtual Vector2 GetScreenPosition() = 0;
@@ -35,6 +37,9 @@ protected:
     float width = 0.0f;
     float height = 0.0f;
     float scale = 4.0f;
+
+private:
+    bool isAlive = true;
 };
 
 #endif // BASE_CHARACTER_H

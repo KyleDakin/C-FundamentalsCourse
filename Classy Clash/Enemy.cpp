@@ -13,6 +13,8 @@ Enemy::Enemy(Texture2D idleTexture, Texture2D runningTexture, Vector2 spawnPosit
 
 void Enemy::Tick(float deltaTime)
 {
+    if (!IsAlive()) return;
+    
     velocity = Vector2Subtract(target->GetScreenPosition(), GetScreenPosition());
     BaseCharacter::Tick(deltaTime);
 }

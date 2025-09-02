@@ -60,8 +60,8 @@ int main()
         // Get delta time
         float deltaTime = GetFrameTime();
         player.Tick(deltaTime);
-        //goblin.Tick(deltaTime);
-        //slime.Tick(deltaTime); 
+        goblin.Tick(deltaTime);
+        slime.Tick(deltaTime); 
 
         // Keep player in bounds of map
         if( player.GetWorldPosition().x < 0.0f ||
@@ -85,6 +85,18 @@ int main()
             {
                 player.UndoMovement();
                 break; // Break out of the loop if a collision is detected because no point checking against more than one if we are already colliding
+            }
+        }
+
+        if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+        {
+            if (CheckCollisionRecs(player.GetWeaponCollisionRec(), goblin.GetCollisionRec()))
+            {
+                goblin.Die();
+            }
+            if (CheckCollisionRecs(player.GetWeaponCollisionRec(), slime.GetCollisionRec()))
+            {
+                slime.Die();
             }
         }
 

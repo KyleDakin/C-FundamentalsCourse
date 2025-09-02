@@ -8,7 +8,8 @@ class Character : public BaseCharacter
 public:
     Character(Texture2D idleTexture, Texture2D runningTexture, int winWidth, int winHeight);
     virtual void Tick(float deltaTime) override;
-    Vector2 GetScreenPosition() override;
+    virtual Vector2 GetScreenPosition() override;
+    Rectangle GetWeaponCollisionRec() { return weaponCollisionRec; }
 
 private:
     int winWidth{};
